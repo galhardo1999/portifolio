@@ -1,17 +1,17 @@
 "use client";
 
-import { Header } from "@/components/layout/Header";
-import { useLanguage } from "@/contexts/LanguageContext";
+import { Cabecalho } from "@/components/layout/Cabecalho";
+import { useIdioma } from "@/contexts/ContextoIdioma";
 
 export default function ProjetosPage() {
-  const { t } = useLanguage();
-  
+  const { t } = useIdioma();
+
   const projetos = t.projects.items;
 
   return (
     <div className="flex flex-col min-h-screen bg-background font-sans selection:bg-foreground/20">
       <div className="max-w-[1200px] w-full mx-auto flex flex-col items-center">
-        <Header />
+        <Cabecalho />
         <main className="w-full flex-1 px-4 md:px-8 lg:px-12 flex flex-col pt-12 pb-24">
           <div className="space-y-4 mb-12">
             <h1 className="text-4xl md:text-5xl font-black tracking-tight text-foreground">

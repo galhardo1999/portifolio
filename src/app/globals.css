@@ -4,30 +4,25 @@
 
 :root,
 :root[data-theme="light"] {
-  --background: #e4e1e1;
-  --foreground: #111111;
-  --muted: #f3f4f6;
-  --muted-foreground: #6b7280;
-  --accent: #f3f4f6;
-  --accent-foreground: #111111;
-  --border: #e5e7eb;
-}
-
-body {
-  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  background-color: var(--background);
-  color: var(--foreground);
-  transition: background-color 0.3s ease, color 0.3s ease;
+  --background: #f8f9fa;
+  --foreground: #09090b;
+  --muted: #f1f3f5;
+  --muted-foreground: #6c757d;
+  --accent: #e9ecef;
+  --accent-foreground: #09090b;
+  --border: #dee2e6;
+  --card: #ffffff;
 }
 
 :root[data-theme="dark"] {
-  --background: #151413;
-  --foreground: #ededed;
-  --muted: #242220;
+  --background: #0a0a0a;
+  --foreground: #f4f4f5;
+  --muted: #18181b;
   --muted-foreground: #a1a1aa;
-  --accent: #2c2a27;
-  --accent-foreground: #fafafa;
-  --border: #333333;
+  --accent: #27272a;
+  --accent-foreground: #ffffff;
+  --border: #27272a;
+  --card: #121212;
 }
 
 @theme inline {
@@ -38,4 +33,54 @@ body {
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-border: var(--border);
+  --color-card: var(--card);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  background-color: var(--background);
+  color: var(--foreground);
+  overflow-x: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+::selection {
+  background-color: var(--foreground);
+  color: var(--background);
+}
+
+/* Monochromatic Architectural Grid Overlay */
+.bg-tech-grid {
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+}
+
+:root[data-theme="light"] .bg-tech-grid {
+  background-image: 
+    linear-gradient(to right, rgba(0, 0, 0, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.04) 1px, transparent 1px);
+}
+
+/* Custom minimal scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted-foreground);
 }

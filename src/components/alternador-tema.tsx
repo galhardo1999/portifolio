@@ -4,15 +4,15 @@ import * as React from "react";
 import { Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
 
-export function ThemeToggle() {
+export function AlternadorTema() {
   const { setTheme, theme } = useTheme();
-  const [mounted, setMounted] = React.useState(false);
+  const [montado, setMontado] = React.useState(false);
 
   React.useEffect(() => {
-    setMounted(true);
+    setMontado(true);
   }, []);
 
-  if (!mounted) {
+  if (!montado) {
     return <div className="w-[72px] h-10 rounded-full bg-accent animate-pulse" />;
   }
 
@@ -23,7 +23,7 @@ export function ThemeToggle() {
         className={`p-2 rounded-full transition-colors flex items-center justify-center ${
           theme === "light" ? "bg-background text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground hover:bg-background/50"
         }`}
-        aria-label="Light mode"
+        aria-label="Modo claro"
       >
         <Sun className="h-4 w-4" />
       </button>
@@ -32,7 +32,7 @@ export function ThemeToggle() {
         className={`p-2 rounded-full transition-colors flex items-center justify-center ${
           theme === "dark" ? "bg-background text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground hover:bg-background/50"
         }`}
-        aria-label="Dark mode"
+        aria-label="Modo escuro"
       >
         <Moon className="h-4 w-4" />
       </button>

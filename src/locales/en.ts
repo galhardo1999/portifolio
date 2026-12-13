@@ -6,7 +6,7 @@ export const en = {
   hero: {
     titlePrefix: "Hi, I'm ",
     titleName: "Alexandre Galhardo",
-    subtitle: "Full Stack Developer | Python, Next.js, React, PostgreSQL",
+    subtitle: "FullStack Developer | Typescript, C#, Python, Next.js, React, PostgreSQL",
     description: "Software developer focused on creating end-to-end web applications, combining backend robustness with modern frontend interactivity.",
     contactBtn: "Get in touch",
     projectsBtn: "View projects",
@@ -20,36 +20,66 @@ export const en = {
   experience: {
     title: "Experience",
     present: "Present",
-    previously: "Previously",
-    otherExperiencesTitle: "Other experiences",
-    otherExperiencesDesc: "Experience as a Graphic Editor and in Customer Service.",
     jobs: [
       {
         role: "Freelance Full Stack Developer",
-        company: "APOLLO TELECOM / APOLO FORMATURAS",
-        period: "2024 - Present",
+        company: "Self-employed · Hybrid",
+        logo: "",
+        period: "Aug 2024 - Present",
         description: [
-          "Development of custom web and desktop systems.",
-          "Responsible for architecture, end-to-end development, and support.",
-          "Automation of operational processes and creation of tailored solutions."
+          "Independent work developing end-to-end technology solutions, focused on serving companies and professionals to optimize processes and digital presence.",
+          "Requirements gathering & alignment: meetings with clients to understand business pain points and design the technical scope of projects.",
+          "Web & desktop development: creation of custom systems, admin panels (dashboards), and automated tools.",
+          "Data modeling: creation and maintenance of relational/non-relational databases to support the systems.",
+          "Autonomous management: responsible for the entire software lifecycle, pricing, delivery deadlines, and post-implementation support."
         ]
       },
       {
         role: "Junior Developer",
         company: "SOFT-ATA TECNOLOGIA EM SOFTWARES",
-        period: "2023 - 2024",
+        logo: "/soft-ata.png",
+        period: "Oct 2023 - Jun 2024",
         description: [
-          "Development and maintenance of frontend and backend systems.",
-          "Worked on solutions involving ERP and electronic tax document issuance."
+          "Internal professional growth within the company, moving from support to work directly on the engineering and software development team.",
+          "Feature development: implementation of new functionalities in the company's main system, following coding best practices.",
+          "Maintenance and bug fixing: log analysis and resolution of technical issues reported by clients or the QA team.",
+          "Integrations: development and consumption of APIs for communication between systems."
         ]
       },
       {
         role: "Technical Support",
-        company: "SOFT-ATA TECNOLOGIA EM SOFTWARES",
-        period: "2022 - 2023",
+        company: "SOFT-ATA TECNOLOGIA EM SOFTWARES · Araçatuba, SP",
+        logo: "/soft-ata.png",
+        period: "Jul 2022 - Oct 2023",
         description: [
-          "Direct customer service and support for tax systems and ERP.",
-          "Technical issue resolution and operational support."
+          "Consultative support focused on resolving complex problems, ensuring system stability and end-customer satisfaction.",
+          "Customer service: level 1 and 2 technical support via phone, chat, or remote access.",
+          "Database analysis: running queries (SQL) to fix inconsistencies and extract reports for clients.",
+          "Training: assistance in system validation and deployment, as well as training new users."
+        ]
+      },
+      {
+        role: "Graphic Editor",
+        company: "Apolo Formaturas · Araçatuba, SP",
+        logo: "/apolo.png",
+        period: "Jan 2019 - Jan 2020",
+        description: [
+          "Work in the pre-press sector, creating custom graphic materials for graduation events, handling large volumes of files and dynamic deadlines.",
+          "Image treatment & layout: editing, color correction, and preparing image files for large-scale printing (albums, invitations, banners).",
+          "Layout design: creating visual layouts following the identity of each project/class.",
+          "Quality assurance: technical review of files (CMYK color standard, bleeds, and resolution) to avoid failures in graphic production."
+        ]
+      },
+      {
+        role: "General Attendant",
+        company: "Wilson Vieira · Araçatuba, SP",
+        logo: "/wilsonvieira.png",
+        period: "Aug 2016 - Dec 2018",
+        description: [
+          "Front-line work at the establishment, responsible for direct customer service, floor organization, and support for operational and cashier routines.",
+          "Customer service: welcoming the public, taking and directing orders, ensuring courtesy and speed of service.",
+          "Cashier operation: opening, closing, and receiving payments (card, cash, Pix), plus daily cash flow control.",
+          "Inventory/restocking control: monitoring and restocking beverages, supplies, and products on the counter and display freezers."
         ]
       }
     ]

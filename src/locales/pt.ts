@@ -4,9 +4,9 @@ export const pt = {
     about: "Sobre"
   },
   hero: {
-    titlePrefix: "Hi, I'm ",
+    titlePrefix: "Olá, eu sou ",
     titleName: "Alexandre Galhardo",
-    subtitle: "Desenvolvedor Full Stack | Python, Next.js, React, PostgreSQL",
+    subtitle: "Desenvolvedor FullStack | Typescript, C#, Python, Next.js, React, PostgreSQL",
     description: "Desenvolvedor de software com foco na criação de aplicações web de ponta a ponta, combinando a robustez do back-end com a interatividade do front-end moderno.",
     contactBtn: "Entrar em contato",
     projectsBtn: "Ver projetos",
@@ -20,36 +20,66 @@ export const pt = {
   experience: {
     title: "Experiência",
     present: "Atual",
-    previously: "Anteriormente",
-    otherExperiencesTitle: "Outras experiências",
-    otherExperiencesDesc: "Experiência como Editor Gráfico e no Atendimento ao Cliente.",
     jobs: [
       {
-        role: "PJ - Desenvolvedor Autônomo",
-        company: "APOLLO TELECOM / APOLO FORMATURAS",
-        period: "2024 - Atual",
+        role: "Desenvolvedor Full Stack Autônomo",
+        company: "Autônomo · Híbrido",
+        logo: "",
+        period: "ago de 2024 - o momento",
         description: [
-          "Desenvolvimento de sistemas web e desktop personalizados.",
-          "Responsável pela arquitetura, desenvolvimento de ponta a ponta e suporte.",
-          "Automação de processos operacionais e criação de soluções sob medida para empresa."
+          "Atuação independente no desenvolvimento de soluções tecnológicas ponta a ponta, com foco no atendimento a empresas e profissionais liberais para otimização de processos e presença digital.",
+          "Levantamento de requisitos e alinhamento: reuniões com clientes para entender dores de negócio e desenhar o escopo técnico dos projetos.",
+          "Desenvolvimento web & desktop: criação de sistemas personalizados, painéis administrativos (dashboards) e ferramentas automatizadas.",
+          "Modelagem de dados: criação e manutenção de bancos de dados relacionais/não-relacionais para suporte aos sistemas.",
+          "Gestão autônoma: responsável por todo o ciclo de vida do software, precificação, prazos de entrega e suporte pós-implementação."
         ]
       },
       {
         role: "Programador Júnior",
         company: "SOFT-ATA TECNOLOGIA EM SOFTWARES",
-        period: "2023 - 2024",
+        logo: "/soft-ata.png",
+        period: "out de 2023 - jun de 2024",
         description: [
-          "Desenvolvimento e manutenção de sistemas nas camadas front-end e back-end.",
-          "Trabalhou em soluções envolvendo ERP e emissão de documentos fiscais."
+          "Evolução profissional interna na empresa, saindo da área de suporte para atuar diretamente no time de engenharia e desenvolvimento de software.",
+          "Desenvolvimento de features: implementação de novas funcionalidades no sistema principal da empresa, seguindo boas práticas de codificação.",
+          "Manutenção e correção de bugs: análise de logs e resolução de problemas técnicos reportados pelos clientes ou equipe de QA.",
+          "Integrações: desenvolvimento e consumo de APIs para comunicação entre sistemas."
         ]
       },
       {
         role: "Suporte Técnico",
-        company: "SOFT-ATA TECNOLOGIA EM SOFTWARES",
-        period: "2022 - 2023",
+        company: "SOFT-ATA TECNOLOGIA EM SOFTWARES · Araçatuba, SP",
+        logo: "/soft-ata.png",
+        period: "jul de 2022 - out de 2023",
         description: [
-          "Atendimento e suporte direto a clientes para sistemas fiscais e ERP.",
-          "Resolução de problemas técnicos e apoio operacional."
+          "Atendimento consultivo focado na resolução de problemas complexos, garantindo a estabilidade do sistema e a satisfação do cliente final.",
+          "Atendimento ao cliente: suporte técnico de nível 1 e 2 via telefone, chat ou acesso remoto.",
+          "Análise de banco de dados: execução de queries (consultas SQL) para correção de inconsistências e extração de relatórios para os clientes.",
+          "Treinamento: apoio na homologação e implantação de sistemas, além do treinamento de novos usuários."
+        ]
+      },
+      {
+        role: "Editor Gráfico",
+        company: "Apolo Formaturas · Araçatuba, SP",
+        logo: "/apolo.png",
+        period: "jan de 2019 - jan de 2020",
+        description: [
+          "Atuação no setor de pré-impressão e criação de materiais gráficos personalizados para eventos de formatura, lidando com grandes volumes de arquivos e prazos dinâmicos.",
+          "Tratamento de imagem & layout: edição, correção de cor e fechamento de arquivos de imagem para impressão em grande escala (álbuns, convites, banners).",
+          "Diagramação: criação de layouts visuais seguindo a identidade de cada projeto/turma.",
+          "Garantia de qualidade: revisão técnica de arquivos (padrão de cor CMYK, sangrias e resolução) para evitar falhas na produção gráfica."
+        ]
+      },
+      {
+        role: "Atendente Geral",
+        company: "Wilson Vieira · Araçatuba, SP",
+        logo: "/wilsonvieira.png",
+        period: "ago de 2016 - dez de 2018",
+        description: [
+          "Atuação na linha de frente do estabelecimento, sendo responsável pelo atendimento direto ao cliente, organização do salão e suporte às rotinas operacionais e de caixa.",
+          "Atendimento ao cliente: recepção do público, anotação e direcionamento de pedidos, garantindo cordialidade e rapidez no atendimento.",
+          "Operação de caixa: abertura, fechamento e recebimento de pagamentos (cartão, dinheiro, Pix), além do controle diário do fluxo de caixa.",
+          "Controle de estoque/reposição: monitoramento e reposição de bebidas, insumos e produtos no balcão e freezers de exibição."
         ]
       }
     ]

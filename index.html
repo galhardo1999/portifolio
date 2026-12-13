@@ -1,0 +1,1671 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vinicius Lomba · Corretor de imóveis em Araçatuba e região</title>
+<meta name="description" content="Imóveis à venda e para locação em Araçatuba e região, visitados e medidos pessoalmente. Fale com Vinicius Lomba no WhatsApp e agende a visita.">
+<meta name="theme-color" content="#274456">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Vinicius Lomba · Corretor de imóveis em Araçatuba">
+<meta property="og:description" content="Cada imóvel visitado, medido e fotografado. Venda, locação e captação em Araçatuba e região.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,300..600&display=swap" rel="stylesheet">
+
+<!--
+================================================================================
+  COMO MEXER NESTE SITE  (leia 2 minutos, depois é só editar)
+================================================================================
+  1. CONTATOS  ........ arquivo único, procure por "const CONTATO" no <script>.
+                        WhatsApp, e-mail, Instagram, CRECI e cidade ficam lá.
+  2. IMÓVEIS  ......... procure por "const IMOVEIS". É uma lista comentada,
+                        um bloco por imóvel. Copie um bloco inteiro para criar
+                        outro. Se mudar/apagar imóveis, atualize também o
+                        bloco <noscript> lá embaixo (é a versão sem JavaScript).
+  3. FOTOS  ........... hoje são desenhos vetoriais provisórios. Troque por
+                        fotos reais assim: em cada imóvel, no lugar de
+                        fotos: 3   escreva
+                        fotos: ["img/casa-1.jpg","img/casa-2.jpg","img/casa-3.jpg"]
+                        Proporção 3:2 (ex.: 1800x1200 px). A foto do topo do
+                        site fica no <svg id="foto-hero"> — troque por
+                        <img src="img/hero.jpg" fetchpriority="high" ...>.
+  4. NÚMEROS  ......... seção "Em números": procure por data-conta no HTML.
+  5. TOKENS DE MOTION.. todos no :root abaixo, bloco "MOTION".
+                        Mudou lá, mudou no site inteiro.
+================================================================================
+-->
+
+<style>
+/* ====================================================================== */
+/* TOKENS                                                                  */
+/* ====================================================================== */
+:root{
+  /* --- COR (derivada das duas imagens enviadas pelo cliente) --- */
+  --tinta:#274456;        /* azul-tinta: amostra enviada. Campo dominante.  */
+  --tinta-fundo:#1D3444;  /* mesma cor, mais escura: seções noturnas        */
+  --tinta-clara:#3B5F74;  /* mesma cor, mais clara: fios e horizonte        */
+  --nogueira:#17130F;     /* quase-preto quente (madeira do retrato): texto */
+  --cal:#EFF1F2;          /* off-white frio (luz da janela do retrato)      */
+  --papel:#F8F9FA;
+  --nevoa:#8D9299;        /* cinza do terno: fios, texto grande            */
+  --nevoa-texto:#55595E;  /* secundário legível em fundo claro (AA)        */
+  --tabaco:#96704E;       /* acento quente (madeira): marcas e micro-estados*/
+  --tabaco-texto:#6E5138; /* mesma cor, legível em fundo claro (AA)        */
+  --verde-zap:#1F7A4C;
+
+  /* --- MOTION (mexeu aqui, mexeu no site inteiro) --- */
+  --saida:cubic-bezier(0.22,1,0.36,1);    /* revelações                    */
+  --pagina:cubic-bezier(0.65,0,0.35,1);   /* transições de página          */
+  --t-micro:180ms;                        /* micro-interação               */
+  --t-ui:350ms;                           /* elemento de UI                */
+  --t-secao:700ms;                        /* revelação de seção            */
+  --t-pagina:1000ms;                      /* transição de página           */
+  --stagger:80ms;                         /* entre itens (máx. 6)          */
+  --desloc:24px;                          /* distância do reveal           */
+
+  /* --- MEDIDAS --- */
+  --larg:1280px;
+  --gutter:clamp(20px,5vw,56px);
+  --raio:2px;
+}
+
+/* ====================================================================== */
+/* BASE                                                                    */
+/* ====================================================================== */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--cal);color:var(--nogueira);
+  font-family:'Newsreader',Georgia,'Times New Roman',serif;
+  font-size:1.0625rem;line-height:1.62;font-optical-sizing:auto;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+img,svg,video{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{margin:0}
+p{margin:0 0 1em}
+::selection{background:var(--tabaco);color:#fff}
+
+/* tipografia: Archivo em largura expandida = display; largura normal = UI */
+.display{
+  font-family:'Archivo',system-ui,sans-serif;font-weight:600;
+  font-stretch:118%;font-variation-settings:'wdth' 118;
+  letter-spacing:-.022em;line-height:1.0;text-wrap:balance;
+}
+.ui,button,input,select,textarea{font-family:'Archivo',system-ui,sans-serif;font-stretch:100%}
+.mono{font-family:'IBM Plex Mono',ui-monospace,SFMono-Regular,monospace;font-variant-numeric:tabular-nums}
+.rotulo{
+  font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:.7rem;font-weight:500;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--nevoa-texto);
+}
+.rotulo--claro{color:#A8B6C0}
+
+section[id],div[id^="vista"] section{scroll-margin-top:84px}
+.env{width:100%;max-width:var(--larg);margin-inline:auto;padding-inline:var(--gutter)}
+.secao{padding-block:clamp(72px,10vw,132px)}
+.secao--escura{background:var(--tinta);color:var(--cal)}
+.secao--noite{background:var(--tinta-fundo);color:var(--cal)}
+.secao--papel{background:var(--papel)}
+.secao--compacta{padding-block:clamp(48px,7vw,84px)}
+
+.cabecalho-secao{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:clamp(28px,4vw,52px);flex-wrap:wrap}
+.titulo-secao{font-size:clamp(1.8rem,3.6vw,2.9rem)}
+.sub-secao{max-width:46ch;color:var(--nevoa-texto);margin:0}
+.secao--escura .sub-secao,.secao--noite .sub-secao{color:#B6C4CD}
+
+/* régua: elemento de assinatura do site (imóvel se mede) */
+.regua{
+  height:12px;color:var(--nevoa);opacity:.55;
+  background-image:
+    repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px 64px),
+    repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px 16px);
+  background-size:100% 12px,100% 5px;background-repeat:no-repeat;
+}
+.regua--fina{height:5px;background-image:repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px 16px);background-size:100% 5px}
+
+/* foco visível sempre */
+:focus-visible{outline:2px solid var(--tabaco);outline-offset:3px;border-radius:1px}
+.secao--escura :focus-visible,.secao--noite :focus-visible,.hero :focus-visible{outline-color:#D8B98E}
+.pular{position:absolute;left:-9999px;top:0;background:var(--nogueira);color:#fff;padding:12px 18px;z-index:200}
+.pular:focus{left:8px;top:8px}
+
+/* ====================================================================== */
+/* BOTÕES                                                                  */
+/* ====================================================================== */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  min-height:48px;padding:0 22px;border:1px solid transparent;border-radius:var(--raio);
+  font-size:.95rem;font-weight:500;letter-spacing:.005em;cursor:pointer;
+  transition:background var(--t-micro) var(--saida),color var(--t-micro) var(--saida),
+             border-color var(--t-micro) var(--saida),transform var(--t-micro) var(--saida);
+}
+.btn:active{transform:translateY(1px)}
+.btn--zap{background:var(--verde-zap);color:#fff}
+.btn--zap:hover{background:#186139}
+.btn--tinta{background:var(--tinta);color:var(--cal)}
+.btn--tinta:hover{background:var(--tinta-fundo)}
+.btn--claro{background:var(--cal);color:var(--nogueira)}
+.btn--claro:hover{background:#fff}
+.btn--linha{background:transparent;border-color:currentColor;color:inherit}
+.btn--linha:hover{background:rgba(150,112,78,.12)}
+.btn--bloco{width:100%}
+
+/* ====================================================================== */
+/* CABEÇALHO FIXO                                                          */
+/* ====================================================================== */
+.cabecalho{
+  position:fixed;inset:0 0 auto;z-index:90;
+  background:rgba(239,241,242,.92);backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(23,19,15,.1);
+}
+.cabecalho-int{display:flex;align-items:center;gap:24px;min-height:64px}
+.marca{display:flex;flex-direction:column;line-height:1.1;margin-right:auto}
+.marca b{font-family:'Archivo',sans-serif;font-stretch:112%;font-weight:600;font-size:1rem;letter-spacing:-.01em}
+.marca small{font-family:'IBM Plex Mono',monospace;font-size:.64rem;letter-spacing:.1em;color:var(--nevoa-texto);text-transform:uppercase}
+.menu{display:flex;gap:26px;align-items:center}
+.menu a{font-family:'Archivo',sans-serif;font-size:.9rem;color:var(--nevoa-texto);position:relative;padding:6px 0}
+.menu a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--tabaco);transform:scaleX(0);transform-origin:left;transition:transform var(--t-micro) var(--saida)}
+.menu a:hover{color:var(--nogueira)}
+.menu a:hover::after{transform:scaleX(1)}
+.cabecalho .btn{min-height:40px;font-size:.85rem}
+@media (max-width:900px){
+  .cabecalho .btn{display:none}
+  .menu{margin-left:auto;gap:20px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;max-width:62vw}
+  .menu::-webkit-scrollbar{display:none}
+  .menu a{white-space:nowrap;padding:12px 0;font-size:.86rem}
+}
+
+/* ====================================================================== */
+/* HERO                                                                    */
+/* ====================================================================== */
+.hero{position:relative;background:var(--tinta-fundo);color:var(--cal);padding-top:64px;isolation:isolate}
+.hero-moldura{position:relative;overflow:hidden;height:clamp(520px,82svh,860px)}
+.hero-foto{position:absolute;inset:-6% 0 -6%;width:100%;height:112%;object-fit:cover;will-change:transform}
+.hero-veu{position:absolute;inset:0;background:
+  linear-gradient(180deg,rgba(29,52,68,.72) 0%,rgba(29,52,68,.28) 34%,rgba(29,52,68,.86) 100%)}
+.hero-cortina{position:absolute;inset:0;background:var(--tinta-fundo);transform:translateY(0);z-index:3}
+.hero-conteudo{position:absolute;inset:auto 0 0;z-index:4;padding-bottom:clamp(62px,8vw,96px)}
+.hero-eyebrow{margin-bottom:18px}
+.hero h1{font-size:clamp(2.35rem,6.4vw,5rem);max-width:17ch}
+.hero h1 .linha{display:block;overflow:hidden}
+.hero h1 .linha i{display:block;font-style:normal}
+.hero-lead{max-width:44ch;margin:20px 0 28px;color:#C6D2DA;font-size:1.08rem}
+.hero-acoes{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.hero-acoes .btn--linha{color:var(--cal)}
+.hero-acoes .btn--linha:hover{background:rgba(239,241,242,.12)}
+
+/* busca rápida */
+.busca{background:var(--cal);color:var(--nogueira);border-radius:var(--raio);box-shadow:0 18px 44px rgba(23,19,15,.14);position:relative;z-index:5;margin-top:-38px}
+.busca-int{display:grid;grid-template-columns:repeat(4,1fr) auto;gap:0;align-items:stretch}
+.campo-busca{display:flex;flex-direction:column;gap:4px;padding:14px 18px;border-right:1px solid rgba(23,19,15,.1)}
+.campo-busca:nth-child(4){border-right:0}
+.campo-busca label{font-family:'IBM Plex Mono',monospace;font-size:.62rem;letter-spacing:.13em;text-transform:uppercase;color:var(--nevoa-texto)}
+.campo-busca select,.campo-busca input{
+  border:0;background:transparent;font-size:.98rem;color:var(--nogueira);padding:2px 0;
+  appearance:none;-webkit-appearance:none;cursor:pointer;min-height:26px;
+}
+.busca .btn{border-radius:0;padding-inline:28px}
+@media (max-width:900px){
+  .busca{margin-top:0;box-shadow:none;border-top:1px solid rgba(23,19,15,.1)}
+  .busca-int{grid-template-columns:1fr 1fr}
+  .campo-busca:nth-child(2n){border-right:0}
+  .campo-busca{border-bottom:1px solid rgba(23,19,15,.1)}
+  .busca .btn{grid-column:1/-1;min-height:52px}
+}
+
+/* trilha de dois públicos */
+.trilhas{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(23,19,15,.12);border-block:1px solid rgba(23,19,15,.12)}
+.trilha{background:var(--cal);padding:clamp(22px,3.4vw,34px) var(--gutter);display:flex;gap:18px;align-items:center;transition:background var(--t-ui) var(--saida)}
+.trilha:hover{background:#fff}
+.trilha b{display:block;font-family:'Archivo',sans-serif;font-stretch:112%;font-weight:600;font-size:1.15rem;margin-bottom:2px}
+.trilha span{color:var(--nevoa-texto);font-size:.98rem}
+.trilha-seta{margin-left:auto;color:var(--tabaco);transition:transform var(--t-ui) var(--saida);flex:0 0 auto}
+.trilha:hover .trilha-seta{transform:translateX(6px)}
+@media (max-width:760px){.trilhas{grid-template-columns:1fr}}
+
+/* ====================================================================== */
+/* CARDS DE IMÓVEL                                                         */
+/* ====================================================================== */
+.grade{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.4vw,32px)}
+.grade--2{grid-template-columns:repeat(2,1fr)}
+@media (max-width:1000px){.grade{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:680px){.grade,.grade--2{grid-template-columns:1fr}}
+
+.card{display:block;position:relative;background:transparent;cursor:pointer;text-align:left;border:0;padding:0;color:inherit;width:100%;font:inherit}
+.card-foto{position:relative;overflow:hidden;aspect-ratio:3/2;background:var(--tinta-fundo);border-radius:var(--raio)}
+.card-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 600ms var(--saida),opacity var(--t-ui) var(--saida)}
+.card-foto img.segunda{opacity:0}
+.card:hover .card-foto img.primeira,.card:focus-visible .card-foto img.primeira{transform:scale(1.04);opacity:0}
+.card:hover .card-foto img.segunda,.card:focus-visible .card-foto img.segunda{transform:scale(1.04);opacity:1}
+.selo{
+  position:absolute;left:12px;top:12px;z-index:2;background:rgba(23,19,15,.82);color:var(--cal);
+  font-family:'IBM Plex Mono',monospace;font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;
+  padding:5px 9px;border-radius:var(--raio);backdrop-filter:blur(4px);
+}
+.selo--tabaco{background:var(--tabaco);color:#fff}
+.card-codigo{position:absolute;right:12px;top:12px;z-index:2;font-family:'IBM Plex Mono',monospace;font-size:.64rem;letter-spacing:.1em;color:rgba(255,255,255,.9);text-shadow:0 1px 6px rgba(0,0,0,.5)}
+.card-corpo{padding:16px 2px 0}
+.card-bairro{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.card h3{font-family:'Archivo',sans-serif;font-stretch:110%;font-weight:600;font-size:1.12rem;letter-spacing:-.01em;line-height:1.25}
+.card-preco{font-family:'IBM Plex Mono',monospace;font-size:1.02rem;font-weight:500;margin-top:10px;font-variant-numeric:tabular-nums}
+.card-preco small{font-size:.72rem;color:var(--nevoa-texto);letter-spacing:.06em}
+.ficha{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px solid rgba(23,19,15,.12)}
+.ficha span{font-family:'IBM Plex Mono',monospace;font-size:.74rem;color:var(--nevoa-texto);letter-spacing:.03em}
+.secao--escura .ficha,.secao--noite .ficha{border-top-color:rgba(239,241,242,.2)}
+.secao--escura .ficha span,.secao--noite .ficha span,.secao--escura .card-preco small{color:#A8B6C0}
+.secao--escura .card-bairro .rotulo{color:#A8B6C0}
+
+/* ====================================================================== */
+/* SEÇÃO PINADA — o momento orquestrado (uma só no site)                   */
+/* ====================================================================== */
+.pinada{background:var(--tinta-fundo);color:var(--cal)}
+.pinada-trilho{height:340vh;position:relative}
+.pinada-palco{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.pinada-topo{padding:24px var(--gutter) 0;display:flex;justify-content:space-between;gap:20px;align-items:flex-end;position:absolute;inset:0 0 auto;z-index:2}
+.pinada-faixa{display:flex;gap:clamp(16px,2.2vw,32px);padding-inline:var(--gutter);will-change:transform}
+.quadro{flex:0 0 clamp(300px,58vw,760px);position:relative}
+.quadro img{aspect-ratio:3/2;width:100%;object-fit:cover;border-radius:var(--raio)}
+.quadro figcaption{display:flex;gap:12px;align-items:baseline;margin-top:14px}
+.quadro figcaption b{font-family:'Archivo',sans-serif;font-stretch:112%;font-weight:600;font-size:1.05rem}
+.quadro figcaption span{font-family:'IBM Plex Mono',monospace;font-size:.72rem;color:#A8B6C0;letter-spacing:.08em}
+.pinada-rodape{position:absolute;inset:auto 0 0;padding:0 var(--gutter) 28px;display:flex;align-items:center;gap:18px;z-index:2}
+.pinada-regua{flex:1;position:relative;height:12px;color:rgba(239,241,242,.45);
+  background-image:repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px 16px),repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px 64px);
+  background-size:100% 5px,100% 12px;background-repeat:no-repeat}
+.pinada-cursor{position:absolute;top:-3px;left:0;width:2px;height:18px;background:var(--tabaco);will-change:transform}
+@media (max-width:900px){
+  /* mobile: nada de pin. Vira lista vertical, sem transform. */
+  .pinada-trilho{height:auto}
+  .pinada-palco{position:static;height:auto;padding-block:clamp(56px,9vw,84px)}
+  .pinada-topo,.pinada-rodape{position:static;padding:0 var(--gutter);margin-bottom:24px}
+  .pinada-rodape{margin-top:24px;margin-bottom:0}
+  .pinada-faixa{flex-direction:column;transform:none!important}
+  .quadro{flex:0 0 auto}
+}
+
+/* ====================================================================== */
+/* NÚMEROS                                                                 */
+/* ====================================================================== */
+.numeros{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(23,19,15,.14)}
+.numero{background:var(--cal);padding:clamp(22px,3vw,34px) clamp(16px,2vw,26px)}
+.numero b{display:block;font-family:'Archivo',sans-serif;font-stretch:118%;font-weight:600;font-size:clamp(2.2rem,4.6vw,3.4rem);letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1}
+.numero span{display:block;margin-top:8px;font-family:'IBM Plex Mono',monospace;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--nevoa-texto)}
+@media (max-width:760px){.numeros{grid-template-columns:1fr 1fr}}
+
+/* ====================================================================== */
+/* FILTROS + LISTAGEM                                                      */
+/* ====================================================================== */
+.filtros{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:28px}
+.chip{
+  min-height:40px;padding:0 16px;border:1px solid rgba(23,19,15,.18);background:transparent;border-radius:99px;
+  font-family:'Archivo',sans-serif;font-size:.86rem;cursor:pointer;color:var(--nevoa-texto);
+  transition:border-color var(--t-micro) var(--saida),color var(--t-micro) var(--saida),background var(--t-micro) var(--saida);
+}
+.chip:hover{border-color:var(--nogueira);color:var(--nogueira)}
+.chip[aria-pressed="true"]{background:var(--tinta);border-color:var(--tinta);color:var(--cal)}
+.filtros-sel{display:flex;gap:8px;align-items:center;margin-left:auto}
+.filtros-sel select{min-height:40px;border:1px solid rgba(23,19,15,.18);background:transparent;border-radius:99px;padding:0 14px;font-size:.86rem;color:var(--nevoa-texto)}
+.contagem{font-family:'IBM Plex Mono',monospace;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--nevoa-texto);margin-bottom:18px}
+.vazio{padding:56px 0;text-align:center;color:var(--nevoa-texto)}
+
+/* ====================================================================== */
+/* SOBRE / SERVIÇOS / DEPOIMENTOS                                          */
+/* ====================================================================== */
+.sobre{display:grid;grid-template-columns:0.9fr 1.1fr;gap:clamp(28px,5vw,72px);align-items:start}
+.sobre-foto{position:relative}
+.sobre-foto img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:var(--raio)}
+.sobre-legenda{display:flex;gap:10px;align-items:baseline;margin-top:12px}
+.sobre p{max-width:56ch}
+.assinatura{margin-top:26px;padding-top:20px;border-top:1px solid rgba(239,241,242,.22);display:flex;gap:26px;flex-wrap:wrap}
+.assinatura div b{display:block;font-family:'Archivo',sans-serif;font-stretch:112%;font-weight:600;font-size:1rem}
+.assinatura div span{font-family:'IBM Plex Mono',monospace;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:#A8B6C0}
+@media (max-width:860px){.sobre{grid-template-columns:1fr}.sobre-foto{max-width:340px}}
+
+.servicos{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(23,19,15,.14)}
+.servico{background:var(--papel);padding:clamp(24px,3vw,36px)}
+.servico h3{font-family:'Archivo',sans-serif;font-stretch:112%;font-weight:600;font-size:1.08rem;margin:14px 0 8px}
+.servico p{font-size:.98rem;color:var(--nevoa-texto);margin:0}
+.servico-num{font-family:'IBM Plex Mono',monospace;font-size:.7rem;letter-spacing:.14em;color:var(--tabaco-texto)}
+@media (max-width:900px){.servicos{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.servicos{grid-template-columns:1fr}}
+
+.depoimentos{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,36px)}
+.depo{border-top:2px solid var(--tabaco);padding-top:20px}
+.depo blockquote{margin:0 0 16px;font-size:1.06rem;line-height:1.55}
+.depo cite{font-style:normal;font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.08em;color:var(--nevoa-texto);text-transform:uppercase}
+@media (max-width:860px){.depoimentos{grid-template-columns:1fr}}
+
+/* ====================================================================== */
+/* FORMULÁRIOS                                                             */
+/* ====================================================================== */
+.form-caixa{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);align-items:start}
+@media (max-width:860px){.form-caixa{grid-template-columns:1fr}}
+.campos{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.campo{position:relative;grid-column:span 1}
+.campo--largo{grid-column:1/-1}
+.campo input,.campo textarea,.campo select{
+  width:100%;background:transparent;border:0;border-bottom:1px solid rgba(23,19,15,.28);
+  padding:20px 0 8px;font-size:1rem;color:inherit;border-radius:0;
+  transition:border-color var(--t-micro) var(--saida);
+}
+.campo textarea{resize:vertical;min-height:96px}
+.campo label{
+  position:absolute;left:0;top:18px;color:var(--nevoa-texto);font-size:1rem;pointer-events:none;
+  transform-origin:left top;transition:transform var(--t-ui) var(--saida),color var(--t-ui) var(--saida);
+}
+.campo input:focus,.campo textarea:focus,.campo select:focus{outline:0;border-bottom-color:var(--tabaco)}
+.campo input:focus+label,.campo textarea:focus+label,.campo select:focus+label,
+.campo input:not(:placeholder-shown)+label,.campo textarea:not(:placeholder-shown)+label,.campo select.tem-valor+label{
+  transform:translateY(-18px) scale(.7);color:var(--tabaco-texto)
+}
+.secao--escura .campo input,.secao--escura .campo textarea,.secao--escura .campo select{border-bottom-color:rgba(239,241,242,.34);color:var(--cal)}
+.secao--escura .campo label{color:#A8B6C0}
+.secao--escura .campo input:focus+label,.secao--escura .campo input:not(:placeholder-shown)+label,
+.secao--escura .campo textarea:focus+label,.secao--escura .campo textarea:not(:placeholder-shown)+label,
+.secao--escura .campo select:focus+label,.secao--escura .campo select.tem-valor+label{color:#D8B98E}
+.secao--escura .campo input:focus,.secao--escura .campo textarea:focus,.secao--escura .campo select:focus{border-bottom-color:#D8B98E}
+.erro{display:block;font-family:'IBM Plex Mono',monospace;font-size:.7rem;letter-spacing:.06em;color:#B3452F;margin-top:6px;opacity:0;transform:translateY(-4px);transition:opacity var(--t-micro) var(--saida),transform var(--t-micro) var(--saida)}
+.campo[data-erro="1"] .erro{opacity:1;transform:translateY(0)}
+.campo[data-erro="1"] input,.campo[data-erro="1"] textarea{border-bottom-color:#B3452F}
+.secao--escura .erro{color:#E79A86}
+.consentimento{display:flex;gap:12px;align-items:flex-start;margin:22px 0;font-size:.9rem;color:var(--nevoa-texto);line-height:1.45}
+.secao--escura .consentimento{color:#B6C4CD}
+.consentimento input{margin-top:3px;width:18px;height:18px;accent-color:var(--tabaco);flex:0 0 auto}
+.sucesso{display:flex;align-items:center;gap:12px;min-height:48px;font-family:'Archivo',sans-serif;font-size:.95rem}
+.sucesso b{font-weight:600}
+@media (max-width:560px){.campos{grid-template-columns:1fr}}
+
+/* ====================================================================== */
+/* FAQ + RODAPÉ                                                            */
+/* ====================================================================== */
+.faq{max-width:820px}
+.faq details{border-bottom:1px solid rgba(23,19,15,.14)}
+.faq summary{list-style:none;cursor:pointer;padding:22px 0;display:flex;gap:16px;align-items:baseline;font-family:'Archivo',sans-serif;font-stretch:108%;font-weight:500;font-size:1.06rem}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";margin-left:auto;font-family:'IBM Plex Mono',monospace;color:var(--tabaco-texto);font-size:1.1rem}
+.faq details[open] summary::after{content:"–"}
+.faq-resposta{padding:0 0 22px;max-width:62ch;color:var(--nevoa-texto)}
+
+.rodape{background:var(--nogueira);color:#C9C6C1;padding-block:clamp(48px,7vw,84px) 28px}
+.rodape-grade{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:clamp(24px,4vw,56px);align-items:start}
+.rodape h4{font-family:'Archivo',sans-serif;font-stretch:112%;font-weight:600;font-size:.92rem;color:#F0EDE8;margin-bottom:14px}
+.rodape a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.rodape ul{list-style:none;margin:0;padding:0;display:grid;gap:9px;font-size:.94rem}
+.rodape-fim{margin-top:40px;padding-top:20px;border-top:1px solid rgba(255,255,255,.14);display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap;font-family:'IBM Plex Mono',monospace;font-size:.68rem;letter-spacing:.08em;color:#8B867F;text-transform:uppercase}
+@media (max-width:760px){.rodape-grade{grid-template-columns:1fr}}
+
+/* ====================================================================== */
+/* WHATSAPP FLUTUANTE — entra uma vez e fica parado                        */
+/* ====================================================================== */
+.zap{
+  position:fixed;right:clamp(14px,2.4vw,26px);bottom:clamp(14px,2.4vw,26px);z-index:95;
+  display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 20px 0 16px;
+  background:var(--verde-zap);color:#fff;border-radius:99px;box-shadow:0 10px 30px rgba(23,19,15,.28);
+  font-family:'Archivo',sans-serif;font-size:.92rem;font-weight:500;
+}
+.zap:hover{background:#186139}
+.zap-texto{white-space:nowrap}
+@media (max-width:560px){.zap{padding:0 18px 0 14px}.zap-texto{display:none}}
+@keyframes pulso{0%,100%{transform:scale(1)}18%{transform:scale(1.05)}36%{transform:scale(1)}}
+.zap.pulsa{animation:pulso 900ms var(--saida)}
+
+/* ====================================================================== */
+/* PÁGINA DE DETALHE                                                       */
+/* ====================================================================== */
+#vista-detalhe{display:none}
+body[data-vista="detalhe"] #vista-home{display:none}
+body[data-vista="detalhe"] #vista-detalhe{display:block}
+.det-topo{padding-top:calc(64px + clamp(20px,3vw,36px))}
+.migalhas{display:flex;gap:10px;align-items:center;font-family:'IBM Plex Mono',monospace;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--nevoa-texto);margin-bottom:20px}
+.det-cabeca{display:flex;justify-content:space-between;gap:28px;align-items:flex-end;flex-wrap:wrap;margin-bottom:26px}
+.det-cabeca h1{font-size:clamp(1.8rem,3.8vw,3rem);max-width:20ch}
+.det-preco{font-family:'IBM Plex Mono',monospace;font-size:clamp(1.3rem,2.4vw,1.8rem);font-weight:500;white-space:nowrap}
+.det-preco small{display:block;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--nevoa-texto);margin-top:4px}
+.galeria{display:grid;grid-template-columns:2fr 1fr;gap:10px;margin-bottom:clamp(32px,5vw,60px)}
+.galeria-principal{position:relative;overflow:hidden;border-radius:var(--raio);aspect-ratio:3/2}
+.galeria-principal img{width:100%;height:100%;object-fit:cover}
+.galeria-lado{display:grid;gap:10px}
+.mini{position:relative;overflow:hidden;border-radius:var(--raio);aspect-ratio:3/2;cursor:zoom-in;border:0;padding:0;background:none}
+.mini img{width:100%;height:100%;object-fit:cover;transition:transform 600ms var(--saida)}
+.mini:hover img{transform:scale(1.04)}
+.mini--mais::after{content:attr(data-mais);position:absolute;inset:0;display:grid;place-items:center;background:rgba(23,19,15,.6);color:#fff;font-family:'IBM Plex Mono',monospace;font-size:.8rem;letter-spacing:.1em}
+@media (max-width:760px){.galeria{grid-template-columns:1fr}.galeria-lado{grid-template-columns:1fr 1fr}}
+.det-corpo{display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(28px,5vw,64px);align-items:start}
+@media (max-width:900px){.det-corpo{grid-template-columns:1fr}}
+.caracteristicas{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(23,19,15,.14);margin:24px 0 32px}
+.caract{background:var(--cal);padding:16px 18px}
+.caract b{display:block;font-family:'Archivo',sans-serif;font-stretch:112%;font-weight:600;font-size:1.15rem}
+.caract span{font-family:'IBM Plex Mono',monospace;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--nevoa-texto)}
+@media (max-width:560px){.caracteristicas{grid-template-columns:1fr 1fr}}
+.mapa{border:1px solid rgba(23,19,15,.14);border-radius:var(--raio);overflow:hidden;background:var(--papel)}
+.mapa-pe{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 16px;border-top:1px solid rgba(23,19,15,.14);font-size:.9rem;color:var(--nevoa-texto);flex-wrap:wrap}
+.painel{position:sticky;top:88px;border:1px solid rgba(23,19,15,.16);border-radius:var(--raio);background:var(--papel)}
+.painel-bloco{padding:22px;border-bottom:1px solid rgba(23,19,15,.14)}
+.painel-bloco:last-child{border-bottom:0}
+.sim-linha{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin-bottom:10px;font-size:.92rem}
+.sim-linha b{font-family:'IBM Plex Mono',monospace;font-size:1.05rem;font-weight:500}
+.sim-campo{margin-bottom:14px}
+.sim-campo label{display:flex;justify-content:space-between;font-family:'IBM Plex Mono',monospace;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--nevoa-texto);margin-bottom:6px}
+input[type=range]{width:100%;accent-color:var(--tinta);height:24px}
+.sim-parcela{border-top:1px solid rgba(23,19,15,.14);padding-top:14px;margin-top:14px}
+.sim-parcela b{font-family:'Archivo',sans-serif;font-stretch:116%;font-weight:600;font-size:1.9rem;letter-spacing:-.02em;display:block;font-variant-numeric:tabular-nums}
+.aviso{font-size:.78rem;color:var(--nevoa-texto);line-height:1.4;margin:10px 0 0}
+
+/* ====================================================================== */
+/* LIGHTBOX                                                                */
+/* ====================================================================== */
+.lightbox{position:fixed;inset:0;z-index:120;display:none;background:rgba(23,19,15,.94);align-items:center;justify-content:center;touch-action:pan-y}
+.lightbox[data-aberto="1"]{display:flex}
+.lb-palco{position:relative;width:min(92vw,1400px);height:min(84svh,900px);display:flex;align-items:center;justify-content:center}
+.lb-foto{max-width:100%;max-height:100%;object-fit:contain;border-radius:var(--raio);will-change:transform}
+.lb-fechar,.lb-nav{position:absolute;z-index:2;background:rgba(239,241,242,.1);border:1px solid rgba(239,241,242,.25);color:#fff;width:46px;height:46px;border-radius:99px;cursor:pointer;display:grid;place-items:center;transition:background var(--t-micro) var(--saida)}
+.lb-fechar:hover,.lb-nav:hover{background:rgba(239,241,242,.24)}
+.lb-fechar{top:clamp(12px,3vw,28px);right:clamp(12px,3vw,28px);position:fixed}
+.lb-nav--ant{left:-70px}.lb-nav--prox{right:-70px}
+.lb-conta{position:fixed;bottom:clamp(14px,3vw,30px);left:50%;transform:translateX(-50%);color:#C9C6C1;font-family:'IBM Plex Mono',monospace;font-size:.74rem;letter-spacing:.12em}
+@media (max-width:900px){.lb-nav{display:none}.lb-palco{width:100vw}}
+
+/* ====================================================================== */
+/* REVELAÇÕES (só opacity/transform; conteúdo já existe no DOM)            */
+/* ====================================================================== */
+.rev{opacity:0;transform:translateY(var(--desloc));transition:opacity var(--t-secao) var(--saida),transform var(--t-secao) var(--saida)}
+.rev.visivel{opacity:1;transform:none}
+.entrada .hero-cortina{transform:translateY(0)}
+.trocando #vista-home,.trocando #vista-detalhe{opacity:.001;transition:opacity 200ms var(--pagina)}
+
+/* transição de página com shared element (View Transitions) */
+@media (prefers-reduced-motion:no-preference){
+  ::view-transition-old(foto-capa),::view-transition-new(foto-capa){animation-duration:var(--t-pagina);animation-timing-function:var(--pagina)}
+  ::view-transition-group(foto-capa){animation-duration:var(--t-pagina);animation-timing-function:var(--pagina)}
+}
+
+/* ====================================================================== */
+/* PREFERS-REDUCED-MOTION: desliga parallax, pin, entrada e reveals.        */
+/* O site continua completo e navegável.                                   */
+/* ====================================================================== */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .rev{opacity:1!important;transform:none!important}
+  .hero-cortina{display:none}
+  .hero-foto{position:absolute;transform:none!important}
+  .pinada-trilho{height:auto}
+  .pinada-palco{position:static;height:auto;padding-block:64px}
+  .pinada-topo,.pinada-rodape{position:static;padding-inline:var(--gutter)}
+  .pinada-faixa{flex-direction:column;transform:none!important}
+  .quadro{flex:0 0 auto}
+  .zap.pulsa{animation:none}
+}
+</style>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<!-- ===================== CABEÇALHO FIXO ===================== -->
+<header class="cabecalho">
+  <div class="env cabecalho-int">
+    <a class="marca" href="#/" data-rota>
+      <b>Vinicius Lomba</b>
+      <small>Corretor · CRECI <span data-creci>000000-F</span></small>
+    </a>
+    <nav class="menu" aria-label="Seções do site">
+      <a href="#imoveis">Imóveis</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#anunciar">Anunciar meu imóvel</a>
+      <a href="#faq">Dúvidas</a>
+    </nav>
+    <a class="btn btn--tinta" data-zap data-msg="Olá, Vinicius. Cheguei pelo site e queria conversar sobre um imóvel.">Falar no WhatsApp</a>
+  </div>
+</header>
+
+<main id="conteudo">
+<!-- =========================================================== -->
+<!-- VISTA 1 — HOME / LISTAGEM                                    -->
+<!-- =========================================================== -->
+<div id="vista-home">
+
+  <!-- ===================== HERO ===================== -->
+  <section class="hero">
+    <div class="hero-moldura">
+      <!-- FOTO DO TOPO: desenho provisório. Troque por
+           <img class="hero-foto" src="img/hero.jpg" alt="..." fetchpriority="high" width="1600" height="1100"> -->
+      <svg class="hero-foto" id="foto-hero" viewBox="0 0 1600 1100" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="ceu" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#152634"/><stop offset=".55" stop-color="#2B4E63"/><stop offset="1" stop-color="#7E9AA8"/>
+          </linearGradient>
+          <linearGradient id="vidro" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#4E7186" stop-opacity=".95"/><stop offset="1" stop-color="#1B2E3B" stop-opacity=".95"/>
+          </linearGradient>
+          <pattern id="janelas" width="54" height="48" patternUnits="userSpaceOnUse">
+            <rect width="54" height="48" fill="#20323F"/><rect x="2" y="2" width="46" height="40" fill="url(#vidro)"/>
+          </pattern>
+          <pattern id="janelas2" width="42" height="62" patternUnits="userSpaceOnUse">
+            <rect width="42" height="62" fill="#16222C"/><rect x="3" y="4" width="34" height="50" fill="#3A5A6E" opacity=".85"/>
+          </pattern>
+        </defs>
+        <rect width="1600" height="1100" fill="url(#ceu)"/>
+        <g opacity=".5" fill="#132430">
+          <rect x="0" y="720" width="180" height="380"/><rect x="200" y="770" width="120" height="330"/>
+          <rect x="1360" y="700" width="240" height="400"/>
+        </g>
+        <!-- torre principal -->
+        <g>
+          <rect x="880" y="140" width="470" height="960" fill="#17130F"/>
+          <rect x="908" y="176" width="414" height="890" fill="url(#janelas)"/>
+          <g fill="#17130F"><rect x="880" y="140" width="470" height="18"/><rect x="1052" y="140" width="16" height="960"/><rect x="1196" y="140" width="16" height="960"/></g>
+          <g fill="#C79A63" opacity=".92"><rect x="964" y="322" width="46" height="40"/><rect x="1126" y="514" width="46" height="40"/><rect x="964" y="706" width="46" height="40"/><rect x="1234" y="418" width="46" height="40"/><rect x="1234" y="850" width="46" height="40"/></g>
+        </g>
+        <!-- bloco horizontal à esquerda -->
+        <g>
+          <rect x="120" y="470" width="600" height="630" fill="#1B1712"/>
+          <rect x="150" y="500" width="540" height="560" fill="url(#janelas2)"/>
+          <g fill="#1B1712"><rect x="120" y="608" width="600" height="14"/><rect x="120" y="746" width="600" height="14"/><rect x="120" y="884" width="600" height="14"/></g>
+          <g fill="#C79A63" opacity=".88"><rect x="255" y="634" width="34" height="50"/><rect x="465" y="772" width="34" height="50"/><rect x="591" y="910" width="34" height="50"/></g>
+        </g>
+        <!-- passarela / marquise -->
+        <rect x="640" y="880" width="280" height="16" fill="#0F0C09"/>
+        <rect x="0" y="1042" width="1600" height="58" fill="#0D0B09"/>
+        <rect x="0" y="1036" width="1600" height="3" fill="#3B5F74" opacity=".5"/>
+      </svg>
+      <div class="hero-veu" aria-hidden="true"></div>
+      <div class="hero-cortina" aria-hidden="true"></div>
+
+      <div class="hero-conteudo">
+        <div class="env">
+          <p class="rotulo rotulo--claro hero-eyebrow" data-hero-item>Corretor de imóveis · <span data-cidade>Araçatuba e região</span></p>
+          <h1 class="display">
+            <span class="linha"><i data-hero-linha>Cada imóvel daqui</i></span>
+            <span class="linha"><i data-hero-linha>foi visitado, medido</i></span>
+            <span class="linha"><i data-hero-linha>e fotografado por mim.</i></span>
+          </h1>
+          <p class="hero-lead" data-hero-item>Você vê o que existe, com as medidas conferidas e o que precisa de reforma dito na descrição. Gostou, marcamos a visita hoje mesmo.</p>
+          <div class="hero-acoes" data-hero-item>
+            <a class="btn btn--claro" href="#imoveis">Ver imóveis</a>
+            <a class="btn btn--linha" href="#anunciar">Quero anunciar o meu</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================== BUSCA RÁPIDA ===================== -->
+    <div class="env">
+      <form class="busca" id="busca-rapida" data-hero-item>
+        <div class="busca-int">
+          <div class="campo-busca">
+            <label for="b-finalidade">Finalidade</label>
+            <select id="b-finalidade" name="finalidade"><option value="">Comprar ou alugar</option><option value="venda">Comprar</option><option value="locacao">Alugar</option></select>
+          </div>
+          <div class="campo-busca">
+            <label for="b-tipo">Tipo</label>
+            <select id="b-tipo" name="tipo"><option value="">Qualquer tipo</option></select>
+          </div>
+          <div class="campo-busca">
+            <label for="b-bairro">Bairro</label>
+            <select id="b-bairro" name="bairro"><option value="">Todos os bairros</option></select>
+          </div>
+          <div class="campo-busca">
+            <label for="b-preco">Até</label>
+            <select id="b-preco" name="preco"><option value="">Sem limite</option></select>
+          </div>
+          <button class="btn btn--tinta" type="submit">Buscar</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===================== DOIS CAMINHOS ===================== -->
+  <div class="trilhas">
+    <a class="trilha" href="#imoveis">
+      <div><b>Quero comprar ou alugar</b><span>8 imóveis disponíveis agora, com filtros por bairro e faixa de preço.</span></div>
+      <svg class="trilha-seta" width="26" height="14" viewBox="0 0 26 14" fill="none" aria-hidden="true"><path d="M0 7h24M18 1l6 6-6 6" stroke="currentColor" stroke-width="1.5"/></svg>
+    </a>
+    <a class="trilha" href="#anunciar">
+      <div><b>Quero anunciar meu imóvel</b><span>Avaliação sem custo, fotos por minha conta e retorno em até 24 horas.</span></div>
+      <svg class="trilha-seta" width="26" height="14" viewBox="0 0 26 14" fill="none" aria-hidden="true"><path d="M0 7h24M18 1l6 6-6 6" stroke="currentColor" stroke-width="1.5"/></svg>
+    </a>
+  </div>
+
+  <!-- ===================== DESTAQUES ===================== -->
+  <section class="secao secao--escura" id="destaques">
+    <div class="env">
+      <div class="cabecalho-secao">
+        <div>
+          <p class="rotulo rotulo--claro rev">Seleção da semana</p>
+          <h2 class="display titulo-secao rev">Quatro que eu mostraria primeiro</h2>
+        </div>
+        <p class="sub-secao rev">Escolhidos por preço coerente com o bairro e documentação em dia. Passe o mouse para ver a segunda foto.</p>
+      </div>
+      <div class="grade" id="grade-destaques"></div>
+    </div>
+  </section>
+
+  <!-- ===================== SEÇÃO PINADA (momento orquestrado) ===================== -->
+  <section class="pinada" id="pinada" aria-label="Percurso pela casa do Residencial Damha II">
+    <div class="pinada-trilho">
+      <div class="pinada-palco">
+        <div class="pinada-topo env">
+          <div>
+            <p class="rotulo rotulo--claro">Percurso · VL-1042 · Residencial Damha II</p>
+            <h2 class="display titulo-secao">Da rua até o fundo do terreno, na ordem em que se anda.</h2>
+          </div>
+        </div>
+        <div class="pinada-faixa" id="pinada-faixa"></div>
+        <div class="pinada-rodape">
+          <span class="rotulo rotulo--claro" id="pinada-etapa">01 · Fachada</span>
+          <div class="pinada-regua"><span class="pinada-cursor" id="pinada-cursor"></span></div>
+          <a class="btn btn--linha" href="#/imovel/VL-1042" data-rota style="color:var(--cal)">Ver o imóvel</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== NÚMEROS ===================== -->
+  <section class="secao secao--compacta" aria-label="Em números">
+    <div class="env">
+      <div class="numeros">
+        <!-- Edite os valores em data-conta -->
+        <div class="numero rev"><b data-conta="214">0</b><span>Negócios fechados</span></div>
+        <div class="numero rev"><b data-conta="11">0</b><span>Anos de mercado</span></div>
+        <div class="numero rev"><b data-conta="23">0</b><span>Bairros atendidos</span></div>
+        <div class="numero rev"><b data-conta="38">0</b><span>Dias, em média, até fechar</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== LISTAGEM COM FILTROS ===================== -->
+  <section class="secao" id="imoveis">
+    <div class="env">
+      <div class="cabecalho-secao">
+        <div>
+          <p class="rotulo rev">Carteira completa</p>
+          <h2 class="display titulo-secao rev">Todos os imóveis</h2>
+        </div>
+        <p class="sub-secao rev">Sem imóvel repetido de outra imobiliária e sem anúncio que já foi vendido. Se está aqui, está disponível.</p>
+      </div>
+      <div class="filtros" id="filtros" role="group" aria-label="Filtrar imóveis"></div>
+      <p class="contagem" id="contagem" aria-live="polite">8 imóveis</p>
+      <div class="grade" id="grade-imoveis"></div>
+      <p class="vazio" id="vazio" hidden>Nenhum imóvel com esses filtros. Tire um filtro ou me chame no WhatsApp que eu procuro.</p>
+    </div>
+  </section>
+
+  <!-- ===================== SOBRE ===================== -->
+  <section class="secao secao--noite" id="sobre">
+    <div class="env sobre">
+      <div class="sobre-foto rev">
+        <img src="data:image/jpeg;base64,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" alt="Vinicius Lomba, corretor de imóveis" width="560" height="561" loading="lazy" decoding="async">
+        <div class="sobre-legenda"><span class="regua regua--fina" style="flex:1;color:#8FA3AE" aria-hidden="true"></span><span class="rotulo rotulo--claro">CRECI <span data-creci>000000-F</span></span></div>
+      </div>
+      <div>
+        <p class="rotulo rotulo--claro rev">Sobre</p>
+        <h2 class="display titulo-secao rev" style="margin-bottom:22px">Trabalho com uma carteira pequena, de propósito.</h2>
+        <div class="rev">
+          <p>Sou corretor em <span data-cidade>Araçatuba</span> desde 2015. Antes de qualquer anúncio, eu vou ao imóvel: meço os cômodos, confiro a matrícula e fotografo com a luz do horário em que a casa é mais honesta. É por isso que a carteira é curta.</p>
+          <p>Se tem infiltração no banheiro, se o sol da tarde bate na sala inteira, se o condomínio subiu no ano passado — está escrito na descrição. Você decide antes de atravessar a cidade, não depois.</p>
+          <p>Atendo os dois lados: quem procura e quem quer vender ou alugar o que tem. Nos dois casos o combinado é o mesmo — retorno no mesmo dia e nada de proposta guardada na gaveta.</p>
+        </div>
+        <div class="assinatura rev">
+          <div><b>Venda e locação</b><span>Residencial e comercial</span></div>
+          <div><b>Avaliação</b><span>Sem custo, com laudo</span></div>
+          <div><b>Documentação</b><span>Da proposta ao registro</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SERVIÇOS ===================== -->
+  <section class="secao secao--papel" id="servicos">
+    <div class="env">
+      <div class="cabecalho-secao">
+        <div>
+          <p class="rotulo rev">Serviços</p>
+          <h2 class="display titulo-secao rev">O que eu faço, do começo ao fim</h2>
+        </div>
+      </div>
+      <div class="servicos">
+        <div class="servico rev"><span class="servico-num">01</span><h3>Venda</h3><p>Precificação com base em vendas fechadas na mesma rua, fotos profissionais e anúncio publicado em 48 horas.</p></div>
+        <div class="servico rev"><span class="servico-num">02</span><h3>Locação</h3><p>Análise de cadastro, vistoria com laudo fotografado e contrato registrado. Você recebe as chaves de volta como entregou.</p></div>
+        <div class="servico rev"><span class="servico-num">03</span><h3>Avaliação e captação</h3><p>Visita, medição e laudo com o valor que o mercado paga hoje — não o que seria bom pagar. Sem custo e sem exclusividade obrigatória.</p></div>
+        <div class="servico rev"><span class="servico-num">04</span><h3>Documentação e financiamento</h3><p>Simulação nos bancos, reunião de documentos, acompanhamento da avaliação e do registro em cartório.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== DEPOIMENTOS ===================== -->
+  <section class="secao" aria-label="Depoimentos">
+    <div class="env">
+      <div class="cabecalho-secao"><div><p class="rotulo rev">Quem já negociou</p><h2 class="display titulo-secao rev">Três clientes, três negócios</h2></div></div>
+      <div class="depoimentos">
+        <div class="depo rev"><blockquote>Ele me avisou que a casa que eu queria ver tinha problema de esgoto antes de eu sair de casa. Perdi a viagem zero vezes e comprei a segunda que visitei.</blockquote><cite>Marina C. · Vila Mendonça · compra</cite></div>
+        <div class="depo rev"><blockquote>Meu apartamento estava anunciado havia sete meses com outra pessoa. O Vinicius trocou as fotos, baixou o preço em 4% e alugou em três semanas.</blockquote><cite>Rodrigo A. · Jardim Sumaré · locação</cite></div>
+        <div class="depo rev"><blockquote>Financiamento aprovado com dois bancos para eu escolher a taxa. Ele foi junto na assinatura e conferiu a matrícula linha por linha.</blockquote><cite>Fernanda e Paulo · Jardim Nova Yorque · compra</cite></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== ANUNCIAR MEU IMÓVEL ===================== -->
+  <section class="secao secao--escura" id="anunciar">
+    <div class="env form-caixa">
+      <div>
+        <p class="rotulo rotulo--claro rev">Proprietários</p>
+        <h2 class="display titulo-secao rev" style="margin-bottom:20px">Quero anunciar meu imóvel</h2>
+        <div class="rev">
+          <p class="sub-secao" style="margin-bottom:18px">Preencha os campos e eu respondo em até 24 horas com uma faixa de preço realista para o seu bairro. Se fizer sentido para você, marco a visita para medir e fotografar.</p>
+          <p class="sub-secao">A avaliação não custa nada e não obriga a nada. Fotos, anúncio e atendimento aos interessados são por minha conta.</p>
+        </div>
+      </div>
+      <form id="form-captacao" class="rev" novalidate>
+        <div class="campos">
+          <div class="campo"><input id="c-nome" name="nome" type="text" placeholder=" " required autocomplete="name"><label for="c-nome">Seu nome</label><span class="erro">Escreva seu nome</span></div>
+          <div class="campo"><input id="c-fone" name="fone" type="tel" placeholder=" " required autocomplete="tel" inputmode="tel"><label for="c-fone">WhatsApp com DDD</label><span class="erro">Faltam dígitos no telefone</span></div>
+          <div class="campo"><select id="c-tipo" name="tipo" required><option value="" disabled selected hidden></option><option>Casa</option><option>Apartamento</option><option>Terreno</option><option>Comercial</option><option>Rural</option></select><label for="c-tipo">Tipo de imóvel</label><span class="erro">Escolha o tipo</span></div>
+          <div class="campo"><input id="c-bairro" name="bairro" type="text" placeholder=" " required><label for="c-bairro">Bairro</label><span class="erro">Escreva o bairro</span></div>
+          <div class="campo campo--largo"><textarea id="c-msg" name="msg" placeholder=" " rows="3"></textarea><label for="c-msg">Metragem, quartos, valor pretendido (opcional)</label></div>
+        </div>
+        <label class="consentimento"><input type="checkbox" id="c-lgpd" required><span>Autorizo o contato pelo WhatsApp e o uso dos meus dados só para responder a esta solicitação, conforme a <a href="#privacidade" style="text-decoration:underline">política de privacidade</a>. Posso pedir a exclusão a qualquer momento.</span></label>
+        <div id="c-acao"><button class="btn btn--claro btn--bloco" type="submit">Enviar para avaliação</button></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===================== FAQ ===================== -->
+  <section class="secao secao--papel" id="faq">
+    <div class="env">
+      <div class="cabecalho-secao"><div><p class="rotulo rev">Dúvidas</p><h2 class="display titulo-secao rev">Perguntas que aparecem toda semana</h2></div></div>
+      <div class="faq rev">
+        <details><summary>Quem paga a comissão do corretor?</summary><div class="faq-resposta">Na venda, quem paga é o proprietário — o comprador não paga comissão. Na locação, a taxa de intermediação também é do proprietário. O valor é combinado por escrito antes de o imóvel ir ao ar.</div></details>
+        <details><summary>Quais documentos eu preciso para financiar?</summary><div class="faq-resposta">RG, CPF, comprovante de renda dos últimos três meses, comprovante de residência, certidão de estado civil e extrato do FGTS, se for usar. Eu monto a lista com o banco que você escolher e acompanho até a aprovação.</div></details>
+        <details><summary>Como funciona a avaliação do meu imóvel?</summary><div class="faq-resposta">Visito, meço, fotografo e comparo com imóveis vendidos nos últimos doze meses no mesmo bairro e padrão. Você recebe um laudo com a faixa de preço e o tempo médio de venda em cada faixa. Não cobro por isso.</div></details>
+        <details><summary>Em quanto tempo um imóvel costuma vender aqui?</summary><div class="faq-resposta">Com preço alinhado ao bairro, a média da minha carteira é de 38 dias. Acima de 10% do preço de mercado, passa de quatro meses. Eu digo isso na primeira conversa, mesmo quando não é o que você quer ouvir.</div></details>
+        <details><summary>Você atende fora do horário comercial?</summary><div class="faq-resposta">Sim. Visitas à noite e no fim de semana são a maior parte da minha agenda. Mensagem no WhatsApp tem resposta até as 21h, todos os dias.</div></details>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- =========================================================== -->
+<!-- VISTA 2 — DETALHE DO IMÓVEL (preenchida pelo script)         -->
+<!-- =========================================================== -->
+<div id="vista-detalhe">
+  <div class="env det-topo">
+    <nav class="migalhas" aria-label="Você está em">
+      <a href="#/" data-rota>Imóveis</a><span aria-hidden="true">/</span><span data-slot="bairro"></span><span aria-hidden="true">/</span><span class="mono" data-slot="codigo"></span>
+    </nav>
+    <div class="det-cabeca">
+      <div>
+        <p class="rotulo" data-slot="tipo-finalidade"></p>
+        <h1 class="display" data-slot="titulo"></h1>
+      </div>
+      <p class="det-preco mono" data-slot="preco"><small data-slot="preco-obs"></small></p>
+    </div>
+    <div class="galeria">
+      <div class="galeria-principal"><img data-slot="foto-capa" alt="" width="1200" height="800"></div>
+      <div class="galeria-lado" data-slot="miniaturas"></div>
+    </div>
+  </div>
+
+  <div class="env det-corpo">
+    <div>
+      <div class="caracteristicas" data-slot="caracteristicas"></div>
+      <h2 class="display" style="font-size:1.5rem;margin-bottom:14px">O que você precisa saber</h2>
+      <div data-slot="descricao"></div>
+      <h2 class="display" style="font-size:1.5rem;margin:34px 0 14px">Localização</h2>
+      <div class="mapa">
+        <svg viewBox="0 0 800 340" role="img" aria-label="Mapa esquemático do bairro" style="width:100%;height:auto;display:block">
+          <rect width="800" height="340" fill="#E7EAEC"/>
+          <g stroke="#CDD3D6" stroke-width="14">
+            <path d="M0 90h800M0 200h800M0 292h800M120 0v340M330 0v340M560 0v340M700 0v340"/>
+          </g>
+          <g stroke="#F5F7F8" stroke-width="2" stroke-dasharray="10 12">
+            <path d="M0 90h800M0 200h800M0 292h800M120 0v340M330 0v340M560 0v340M700 0v340"/>
+          </g>
+          <rect x="150" y="110" width="150" height="70" fill="#D6DBDE"/><rect x="360" y="220" width="170" height="58" fill="#D6DBDE"/>
+          <rect x="596" y="106" width="80" height="78" fill="#CBD1D4"/>
+          <circle cx="330" cy="200" r="13" fill="#96704E"/><circle cx="330" cy="200" r="26" fill="#96704E" opacity=".2"/>
+          <text x="596" y="98" font-family="IBM Plex Mono,monospace" font-size="13" fill="#55595E">praça</text>
+        </svg>
+        <div class="mapa-pe"><span data-slot="endereco"></span><a class="btn btn--linha" style="min-height:38px;font-size:.84rem" data-slot="link-mapa" target="_blank" rel="noopener">Abrir no Google Maps</a></div>
+      </div>
+      <p class="aviso">O ponto no mapa é aproximado. O endereço exato é passado no agendamento da visita.</p>
+    </div>
+
+    <!-- painel lateral: simulador + visita + WhatsApp -->
+    <aside class="painel">
+      <div class="painel-bloco" id="painel-sim">
+        <p class="rotulo" style="margin-bottom:14px">Simulador de financiamento</p>
+        <div class="sim-campo">
+          <label for="sim-entrada">Entrada <span class="mono" id="sim-entrada-val"></span></label>
+          <input type="range" id="sim-entrada" min="20" max="80" step="5" value="30">
+        </div>
+        <div class="sim-campo">
+          <label for="sim-prazo">Prazo <span class="mono" id="sim-prazo-val">30 anos</span></label>
+          <input type="range" id="sim-prazo" min="5" max="35" step="5" value="30">
+        </div>
+        <div class="sim-campo">
+          <label for="sim-taxa">Juros ao ano <span class="mono" id="sim-taxa-val">10,5%</span></label>
+          <input type="range" id="sim-taxa" min="7" max="14" step="0.5" value="10.5">
+        </div>
+        <div class="sim-parcela">
+          <span class="rotulo">Parcela estimada</span>
+          <b id="sim-parcela">—</b>
+          <div class="sim-linha" style="margin-top:8px"><span>Valor financiado</span><b class="mono" id="sim-financiado">—</b></div>
+        </div>
+        <p class="aviso">Cálculo pela Tabela Price, sem seguros e taxas administrativas. É uma estimativa para você se situar, não é proposta de crédito. Eu simulo nos bancos com os seus dados reais.</p>
+      </div>
+      <div class="painel-bloco">
+        <p class="rotulo" style="margin-bottom:14px">Agendar visita</p>
+        <form id="form-visita" novalidate>
+          <div class="campos" style="grid-template-columns:1fr;gap:14px">
+            <div class="campo"><input id="v-nome" type="text" placeholder=" " required autocomplete="name"><label for="v-nome">Seu nome</label><span class="erro">Escreva seu nome</span></div>
+            <div class="campo"><input id="v-fone" type="tel" placeholder=" " required autocomplete="tel" inputmode="tel"><label for="v-fone">WhatsApp com DDD</label><span class="erro">Faltam dígitos no telefone</span></div>
+            <div class="campo"><input id="v-data" type="date" placeholder=" " required><label for="v-data" style="transform:translateY(-18px) scale(.7);color:var(--tabaco-texto)">Melhor dia</label><span class="erro">Escolha um dia</span></div>
+            <div class="campo"><select id="v-hora" required><option value="" disabled selected hidden></option><option>Manhã (8h–12h)</option><option>Tarde (13h–18h)</option><option>Noite (18h–21h)</option></select><label for="v-hora">Período</label><span class="erro">Escolha um período</span></div>
+          </div>
+          <label class="consentimento"><input type="checkbox" id="v-lgpd" required><span>Autorizo o contato sobre esta visita, conforme a <a href="#privacidade" style="text-decoration:underline">política de privacidade</a>.</span></label>
+          <div id="v-acao"><button class="btn btn--tinta btn--bloco" type="submit">Pedir agendamento</button></div>
+        </form>
+      </div>
+      <div class="painel-bloco">
+        <a class="btn btn--zap btn--bloco" data-slot="zap-imovel">Perguntar sobre o <span data-slot="codigo"></span></a>
+        <p class="aviso" style="text-align:center">Resposta no mesmo dia, até as 21h.</p>
+      </div>
+    </aside>
+  </div>
+
+  <section class="secao secao--papel">
+    <div class="env">
+      <div class="cabecalho-secao"><div><p class="rotulo">Parecidos</p><h2 class="display titulo-secao">Na mesma faixa</h2></div><a class="btn btn--linha" href="#/" data-rota>Ver todos</a></div>
+      <div class="grade" data-slot="parecidos"></div>
+    </div>
+  </section>
+</div>
+</main>
+
+<!-- ===================== RODAPÉ ===================== -->
+<footer class="rodape">
+  <div class="env">
+    <div class="rodape-grade">
+      <div>
+        <h4>Vinicius Lomba · Corretor de imóveis</h4>
+        <p style="max-width:38ch;font-size:.94rem">Compra, venda e locação em <span data-cidade>Araçatuba e região</span>. Atendimento por WhatsApp todos os dias, das 8h às 21h.</p>
+        <p class="mono" style="font-size:.72rem;letter-spacing:.1em;color:#8B867F">CRECI <span data-creci>000000-F</span></p>
+      </div>
+      <div>
+        <h4>Navegar</h4>
+        <ul>
+          <li><a href="#imoveis">Imóveis</a></li><li><a href="#sobre">Sobre</a></li><li><a href="#servicos">Serviços</a></li>
+          <li><a href="#anunciar">Anunciar meu imóvel</a></li><li><a href="#faq">Dúvidas</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contato</h4>
+        <ul>
+          <li><a data-zap data-msg="Olá, Vinicius. Vim pelo rodapé do site.">WhatsApp <span data-fone-visivel></span></a></li>
+          <li><a data-email></a></li>
+          <li><a data-instagram target="_blank" rel="noopener"></a></li>
+        </ul>
+      </div>
+    </div>
+    <details id="privacidade" style="margin-top:36px">
+      <summary style="cursor:pointer;font-family:'Archivo',sans-serif;font-size:.9rem;color:#F0EDE8">Política de privacidade e uso de dados (LGPD)</summary>
+      <div style="max-width:70ch;font-size:.9rem;margin-top:12px;color:#B3AFA9">
+        <p>Os dados enviados nos formulários (nome, telefone, bairro e mensagem) são usados só para responder ao seu contato e conduzir a negociação. Não são vendidos nem compartilhados com terceiros, exceto instituições financeiras quando você pedir simulação de financiamento.</p>
+        <p>Este site não usa cookies de rastreamento nem carrega scripts de terceiros. Para corrigir ou apagar seus dados, peça pelo WhatsApp ou por e-mail — o prazo de resposta é de até 15 dias.</p>
+      </div>
+    </details>
+    <div class="rodape-fim">
+      <span>© <span id="ano"></span> Vinicius Lomba · CRECI <span data-creci>000000-F</span></span>
+      <span>Imagens ilustrativas · valores sujeitos a alteração sem aviso</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ===================== WHATSAPP FLUTUANTE ===================== -->
+<a class="zap" id="zap-flutuante" data-zap data-msg="Olá, Vinicius. Estava vendo seu site e queria falar com você." aria-label="Falar com Vinicius no WhatsApp">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.6-6.1c-.3-.1-1.5-.8-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.4-3c-.2-.4.2-.4.6-1.2.1-.2 0-.3 0-.5s-.6-1.4-.8-1.9-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c2.2.9 2.2.6 2.6.6a2.6 2.6 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c-.1-.1-.2-.2-.5-.3Z"/></svg>
+  <span class="zap-texto">WhatsApp</span>
+</a>
+
+<!-- ===================== LIGHTBOX ===================== -->
+<div class="lightbox" id="lightbox" data-aberto="0" role="dialog" aria-modal="true" aria-label="Galeria de fotos">
+  <button class="lb-fechar" id="lb-fechar" aria-label="Fechar galeria (Esc)"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M1 1l16 16M17 1L1 17" stroke="currentColor" stroke-width="1.6"/></svg></button>
+  <div class="lb-palco">
+    <button class="lb-nav lb-nav--ant" id="lb-ant" aria-label="Foto anterior"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 1L3 8l7 7" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></button>
+    <img class="lb-foto" id="lb-foto" alt="">
+    <button class="lb-nav lb-nav--prox" id="lb-prox" aria-label="Próxima foto"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 1l7 7-7 7" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></button>
+  </div>
+  <p class="lb-conta mono" id="lb-conta" aria-live="polite">1 / 3</p>
+</div>
+
+<!-- ===================== SEM JAVASCRIPT =====================
+     Espelho em texto da carteira, para buscadores antigos e para quem
+     navega com JS desligado. Se editar a lista IMOVEIS, atualize aqui. -->
+<noscript>
+  <section class="secao env">
+    <h2 class="display titulo-secao">Imóveis disponíveis</h2>
+    <ul style="line-height:1.9">
+      <li><b>VL-1042</b> · Casa em condomínio, Residencial Damha II · 4 suítes · 320 m² · R$ 2.450.000</li>
+      <li><b>VL-1017</b> · Apartamento, Vila Mendonça · 3 dormitórios · 118 m² · R$ 690.000</li>
+      <li><b>VL-2088</b> · Apartamento para alugar, Jardim Sumaré · 2 dormitórios · 68 m² · R$ 2.600/mês</li>
+      <li><b>VL-1103</b> · Casa térrea, Jardim Nova Yorque · 3 dormitórios · 180 m² · R$ 780.000</li>
+      <li><b>VL-3021</b> · Terreno em condomínio, Village Damha · 450 m² · R$ 395.000</li>
+      <li><b>VL-2054</b> · Sala comercial para alugar, Centro · 42 m² · R$ 1.900/mês</li>
+      <li><b>VL-1075</b> · Cobertura duplex, Vila Bandeirantes · 3 suítes · 240 m² · R$ 1.380.000</li>
+      <li><b>VL-4009</b> · Chácara, Estrada do Baguaçu · sede de 180 m² em 5.000 m² · R$ 950.000</li>
+    </ul>
+    <p>Fale com Vinicius Lomba pelo WhatsApp para ver fotos e agendar visita.</p>
+  </section>
+</noscript>
+
+<script>
+/* =====================================================================
+   1. CONTATOS — troque aqui e muda no site inteiro
+   ===================================================================== */
+const CONTATO = {
+  nome:      'Vinicius Lomba',
+  creci:     '000000-F',                  // <<< PREENCHER: obrigatório em publicidade imobiliária
+  whatsapp:  '5518999999999',             // <<< PREENCHER: DDI+DDD+número, só dígitos
+  foneVisivel:'(18) 99999-9999',          // <<< PREENCHER
+  email:     'contato@viniciuslomba.com.br',  // <<< PREENCHER
+  instagram: 'viniciuslomba.imoveis',     // <<< PREENCHER (só o @, sem link)
+  cidade:    'Araçatuba e região',
+  cidadeCurta:'Araçatuba',
+  estado:    'SP'
+};
+
+/* =====================================================================
+   2. IMÓVEIS — um bloco por imóvel. Copie um bloco inteiro para criar outro.
+      finalidade: 'venda' ou 'locacao'
+      categoria:  'casa' | 'apartamento' | 'terreno' | 'comercial' | 'rural'
+      preco:      número puro, sem pontos (2450000). Em locação é o valor do mês.
+      fotos:      3 = desenhos provisórios. Para usar fotos reais, escreva
+                  fotos: ['img/foto-1.jpg','img/foto-2.jpg','img/foto-3.jpg']  (3:2)
+      destaque:   true põe o imóvel na seção de destaques (deixe 4)
+   ===================================================================== */
+const IMOVEIS = [
+{
+  codigo:'VL-1042', finalidade:'venda', categoria:'casa', destaque:true,
+  tipo:'Casa em condomínio', titulo:'Térrea de quatro suítes com piscina aquecida',
+  bairro:'Residencial Damha II', endereco:'Alameda das Palmeiras, Residencial Damha II, Araçatuba/SP',
+  preco:2450000, condominio:980, iptu:610,
+  areaConstruida:320, areaTerreno:500, quartos:4, suites:4, banheiros:5, vagas:4,
+  descricao:[
+    'Casa de 2019, térrea inteira, com pé-direito de 3,20 m na sala e caixilhos de correr que abrem a sala toda para a varanda. As quatro suítes têm armário planejado; a suíte máster tem closet e banheira.',
+    'O terreno é plano, com frente para o norte — a piscina pega sol da manhã até as 15h. O quintal já tem churrasqueira e forno de pizza construídos. Precisa de pintura externa na parede dos fundos, o resto está pronto para morar.'
+  ],
+  itens:['Piscina 8x4 aquecida','Churrasqueira e forno de pizza','Energia solar (12 placas)','Armários planejados em toda a casa','Portaria 24h e ronda','Quatro vagas cobertas']
+},
+{
+  codigo:'VL-1017', finalidade:'venda', categoria:'apartamento', destaque:true,
+  tipo:'Apartamento', titulo:'Três dormitórios com varanda gourmet fechada',
+  bairro:'Vila Mendonça', endereco:'Rua Pernambuco, Vila Mendonça, Araçatuba/SP',
+  preco:690000, condominio:640, iptu:210,
+  areaConstruida:118, areaTerreno:0, quartos:3, suites:1, banheiros:2, vagas:2,
+  descricao:[
+    'Sétimo andar, face leste: sol até as 11h e sombra no resto do dia — o apartamento não esquenta à tarde. A varanda foi fechada com vidro pelo proprietário anterior, com projeto aprovado no condomínio.',
+    'Prédio de 2014, com elevador social e de serviço, gerador e salão de festas. Duas vagas na garagem, uma coberta. O piso da sala é porcelanato; os quartos têm laminado que pede substituição em dois pontos perto da janela.'
+  ],
+  itens:['Varanda gourmet fechada com vidro','Cozinha planejada','Duas vagas, uma coberta','Gerador no prédio','Salão de festas e academia','Portaria 24h']
+},
+{
+  codigo:'VL-2088', finalidade:'locacao', categoria:'apartamento', destaque:true,
+  tipo:'Apartamento para alugar', titulo:'Dois dormitórios mobiliado, pronto para entrar',
+  bairro:'Jardim Sumaré', endereco:'Rua Marechal Deodoro, Jardim Sumaré, Araçatuba/SP',
+  preco:2600, condominio:520, iptu:130,
+  areaConstruida:68, areaTerreno:0, quartos:2, suites:1, banheiros:2, vagas:1,
+  descricao:[
+    'Mobiliado com sofá, mesa, camas, guarda-roupas, fogão, geladeira e máquina de lavar. Entra com a mala. A cozinha é americana e a sala comporta mesa de seis lugares.',
+    'Fica a três quadras da Avenida Brasília, com padaria e mercado no quarteirão. Aceita contrato de 12 ou 30 meses; garantia por fiador, seguro-fiança ou caução de três aluguéis.'
+  ],
+  itens:['Mobiliado e equipado','Ar-condicionado nos dois quartos','Uma vaga coberta','Aceita pet de pequeno porte','Condomínio com piscina','12 ou 30 meses de contrato']
+},
+{
+  codigo:'VL-1103', finalidade:'venda', categoria:'casa', destaque:true,
+  tipo:'Casa térrea', titulo:'Três dormitórios em rua sem saída, com edícula',
+  bairro:'Jardim Nova Yorque', endereco:'Rua dos Ipês, Jardim Nova Yorque, Araçatuba/SP',
+  preco:780000, condominio:0, iptu:290,
+  areaConstruida:180, areaTerreno:250, quartos:3, suites:1, banheiros:3, vagas:2,
+  descricao:[
+    'Casa de bairro consolidado, em rua sem saída — movimento baixo e criança na calçada. Sala em L, cozinha com copa e três dormitórios, sendo um com armário e ar-condicionado.',
+    'Nos fundos tem edícula com banheiro completo e churrasqueira, usada hoje como área de festa. Instalação elétrica refeita em 2021. A telha da garagem tem duas peças trincadas, já orçadas em R$ 900.'
+  ],
+  itens:['Edícula com banheiro e churrasqueira','Rua sem saída','Elétrica refeita em 2021','Duas vagas cobertas','Quintal com terra para horta','Aceita financiamento']
+},
+{
+  codigo:'VL-3021', finalidade:'venda', categoria:'terreno', destaque:false,
+  tipo:'Terreno em condomínio', titulo:'Lote plano de 450 m² com frente para a área verde',
+  bairro:'Village Damha', endereco:'Alameda dos Ipês, Village Damha, Araçatuba/SP',
+  preco:395000, condominio:520, iptu:180,
+  areaConstruida:0, areaTerreno:450, quartos:0, suites:0, banheiros:0, vagas:0,
+  descricao:[
+    'Lote de 15 x 30 m, plano de ponta a ponta — não precisa de muro de arrimo nem de aterro. A frente dá para a faixa de área verde do condomínio, então não vai ter vizinho de frente.',
+    'Documentação pronta para escritura e registro. O condomínio já tem portaria, quadra e ciclovia entregues. Obra liberada com projeto aprovado, sem prazo obrigatório para começar.'
+  ],
+  itens:['15 x 30 m, plano','Frente para área verde','Escritura pronta','Sem prazo obrigatório de obra','Portaria 24h','Água, luz e esgoto na frente do lote']
+},
+{
+  codigo:'VL-2054', finalidade:'locacao', categoria:'comercial', destaque:false,
+  tipo:'Sala comercial para alugar', titulo:'Sala de esquina no centro, com recepção montada',
+  bairro:'Centro', endereco:'Rua Floriano Peixoto, Centro, Araçatuba/SP',
+  preco:1900, condominio:380, iptu:160,
+  areaConstruida:42, areaTerreno:0, quartos:0, suites:0, banheiros:1, vagas:1,
+  descricao:[
+    'Segundo andar de prédio comercial com elevador, na esquina com a Rua Bandeirantes. Sala dividida em recepção, um ambiente de atendimento e copa, com banheiro privativo.',
+    'Serve para consultório, escritório de advocacia ou contabilidade. Ar-condicionado instalado e cabeamento de rede em todos os pontos. Uma vaga na garagem do prédio inclusa no condomínio.'
+  ],
+  itens:['Recepção e sala de atendimento','Banheiro privativo e copa','Ar-condicionado instalado','Cabeamento de rede','Uma vaga inclusa','Elevador e portaria']
+},
+{
+  codigo:'VL-1075', finalidade:'venda', categoria:'apartamento', destaque:false,
+  tipo:'Cobertura duplex', titulo:'Duplex de três suítes com terraço e piscina privativa',
+  bairro:'Vila Bandeirantes', endereco:'Avenida Brasília, Vila Bandeirantes, Araçatuba/SP',
+  preco:1380000, condominio:1150, iptu:480,
+  areaConstruida:240, areaTerreno:0, quartos:3, suites:3, banheiros:4, vagas:3,
+  descricao:[
+    'Cobertura no 12º andar: piso de baixo com living, lavabo, cozinha e as três suítes; piso de cima só com terraço, piscina com borda, churrasqueira e banheiro de apoio.',
+    'A vista aberta é para o oeste — o pôr do sol pega o terraço inteiro. O condomínio inclui água e gás. Elevador privativo com chave de acesso só para a cobertura.'
+  ],
+  itens:['Terraço de 90 m² com piscina','Elevador privativo','Três vagas cobertas','Água e gás no condomínio','Aquecimento solar','Vista aberta para o oeste']
+},
+{
+  codigo:'VL-4009', finalidade:'venda', categoria:'rural', destaque:false,
+  tipo:'Chácara', titulo:'Sede de 180 m² em 5.000 m², a 12 km do centro',
+  bairro:'Estrada do Baguaçu', endereco:'Estrada Municipal do Baguaçu, km 12, Araçatuba/SP',
+  preco:950000, condominio:0, iptu:340,
+  areaConstruida:180, areaTerreno:5000, quartos:3, suites:1, banheiros:2, vagas:4,
+  descricao:[
+    'Doze quilômetros do centro, oito deles asfaltados e quatro de estrada de terra bem conservada — dá para chegar de carro baixo o ano todo. A sede tem três dormitórios, varanda em L e cozinha com fogão a lenha.',
+    'O terreno tem poço semiartesiano com outorga, pomar formado com quinze árvores frutíferas e curral pequeno nos fundos. A piscina precisa de troca do filtro, já cotada em R$ 2.400.'
+  ],
+  itens:['Poço semiartesiano com outorga','Pomar formado','Varanda em L com fogão a lenha','Curral e galpão de 60 m²','Energia trifásica','Cerca nova em todo o perímetro']
+}
+];
+</script>
+
+<script>
+/* =====================================================================
+   3. FERRAMENTAS
+   ===================================================================== */
+const q  = (s,e=document)=>e.querySelector(s);
+const qa = (s,e=document)=>[...e.querySelectorAll(s)];
+const reduzido = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const desktop  = ()=>matchMedia('(min-width: 901px)').matches;
+const brl  = v => new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0}).format(v);
+const hash = s => {let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return h};
+
+/* =====================================================================
+   4. FOTOS PROVISÓRIAS (desenhos vetoriais na proporção 3:2)
+      Ao trocar por fotos reais no array IMOVEIS, nada aqui é usado.
+   ===================================================================== */
+const CEU = '<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1D3444"/><stop offset=".6" stop-color="#5F8397"/><stop offset="1" stop-color="#BDCBD1"/></linearGradient><linearGradient id="v" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4E7186"/><stop offset="1" stop-color="#1B2E3B"/></linearGradient><pattern id="rip" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="#96704E"/><rect width="2" height="16" fill="#7A5A3D"/></pattern></defs>';
+
+const svgFoto = inner => 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">'+inner+'</svg>');
+
+function fFachada(s){
+  const a=70+(s%5)*24, h=340+(s%4)*40, cor=['#EFF1F2','#E4E7E8','#DBDEDF'][s%3], piscina=s%2===0;
+  const b=560;                                   /* linha do chão */
+  return svgFoto(CEU+
+   `<rect width="1200" height="800" fill="url(#g)"/>
+    <rect y="${b}" width="1200" height="240" fill="#7C8A76"/><rect y="${b-5}" width="1200" height="7" fill="#68765F"/>
+    <rect y="700" width="1200" height="100" fill="#9AA39B"/><rect y="696" width="1200" height="5" fill="#8B948C"/>
+    <rect x="${a}" y="${b-h}" width="540" height="${h}" fill="${cor}"/>
+    <rect x="${a-30}" y="${b-h}" width="600" height="18" fill="#C9CDCF"/>
+    <rect x="${a-30}" y="${b-h+18}" width="600" height="6" fill="#B5BABD"/>
+    <rect x="${a+44}" y="${b-h+70}" width="230" height="${h-130}" fill="url(#v)"/>
+    <rect x="${a+300}" y="${b-h+70}" width="120" height="${h-130}" fill="url(#rip)"/>
+    <rect x="${a+444}" y="${b-h+70}" width="60" height="${h-130}" fill="url(#v)" opacity=".75"/>
+    <rect x="${a+540}" y="${b-h*0.66}" width="300" height="${h*0.66}" fill="#17130F"/>
+    <rect x="${a+540}" y="${b-h*0.66}" width="300" height="14" fill="#241E18"/>
+    <rect x="${a+578}" y="${b-h*0.66+58}" width="96" height="76" fill="#C79A63" opacity=".92"/>
+    <rect x="${a+700}" y="${b-h*0.66+58}" width="96" height="76" fill="#3A5A6E"/>
+    ${piscina
+      ? '<rect x="800" y="596" width="330" height="82" rx="3" fill="#3B6E86"/><rect x="800" y="596" width="330" height="8" fill="#EFF1F2" opacity=".6"/><rect x="822" y="620" width="150" height="6" fill="#7FA9BC" opacity=".85"/>'
+      : '<rect x="800" y="600" width="330" height="74" rx="3" fill="#5F6E58"/><rect x="800" y="600" width="330" height="7" fill="#71805F"/>'}
+    <rect x="${a+120}" y="${b}" width="300" height="14" fill="#C9CDCF" opacity=".7"/>
+    <circle cx="${a-46}" cy="${b-4}" r="56" fill="#3E4F3A"/><circle cx="${a-104}" cy="${b+22}" r="36" fill="#46583F"/>
+    <circle cx="1150" cy="${b+10}" r="46" fill="#3E4F3A"/>
+    <rect y="775" width="1200" height="25" fill="#828B84"/>`);
+}
+function fTorre(s){
+  const x=200+(s%4)*40, alt=430+(s%3)*60;
+  return svgFoto(CEU+
+   `<rect width="1200" height="800" fill="url(#g)"/>
+    <rect x="${x}" y="${700-alt}" width="520" height="${alt+100}" fill="#20323F"/>
+    <rect x="${x+26}" y="${730-alt}" width="468" height="${alt+40}" fill="url(#v)"/>
+    <g fill="#20323F">${[0,1,2,3,4,5,6].map(i=>`<rect x="${x}" y="${740-alt+i*((alt+30)/7)}" width="520" height="12"/>`).join('')}</g>
+    <g fill="#20323F"><rect x="${x+160}" y="${700-alt}" width="14" height="${alt+100}"/><rect x="${x+330}" y="${700-alt}" width="14" height="${alt+100}"/></g>
+    <g fill="#C79A63" opacity=".85"><rect x="${x+60}" y="${790-alt}" width="70" height="46"/><rect x="${x+380}" y="${520}" width="70" height="46"/><rect x="${x+200}" y="${640}" width="70" height="46"/></g>
+    <rect x="${x+740}" y="420" width="280" height="380" fill="#17130F" opacity=".85"/>
+    <rect y="760" width="1200" height="40" fill="#0F0C09"/>`);
+}
+function fInterior(s){
+  const cor=['#EFF1F2','#E9EBEA','#E4E3DF'][s%3];
+  return svgFoto(CEU+
+   `<rect width="1200" height="800" fill="${cor}"/>
+    <rect width="1200" height="86" fill="#E2E5E6"/>
+    <rect x="660" y="86" width="480" height="474" fill="url(#g)"/>
+    <g fill="${cor}"><rect x="820" y="86" width="14" height="474"/><rect x="980" y="86" width="14" height="474"/><rect x="660" y="300" width="480" height="10"/></g>
+    <rect x="660" y="86" width="480" height="474" fill="none" stroke="#17130F" stroke-width="10"/>
+    <rect y="560" width="1200" height="240" fill="#8A6A4E"/>
+    <g stroke="#7A5A3D" stroke-width="3">${[0,1,2,3,4,5].map(i=>`<path d="M${i*200} 560 L${i*200-90} 800"/>`).join('')}</g>
+    <rect x="120" y="600" width="520" height="150" fill="#D9D4CA" opacity=".85"/>
+    <rect x="150" y="452" width="400" height="120" rx="10" fill="#2C3A44"/>
+    <rect x="176" y="416" width="120" height="46" rx="8" fill="#3B4C58"/><rect x="312" y="416" width="120" height="46" rx="8" fill="#455865"/>
+    <rect x="128" y="482" width="24" height="90" fill="#222D35"/><rect x="548" y="482" width="24" height="90" fill="#222D35"/>
+    <rect x="230" y="596" width="240" height="16" rx="4" fill="#96704E"/><rect x="248" y="612" width="14" height="60" fill="#7A5A3D"/><rect x="438" y="612" width="14" height="60" fill="#7A5A3D"/>
+    <rect x="96" y="150" width="150" height="200" fill="#274456"/><rect x="106" y="160" width="130" height="180" fill="#31556C"/>
+    <circle cx="600" cy="180" r="10" fill="#17130F"/><path d="M600 190v120" stroke="#17130F" stroke-width="4"/><path d="M562 310h76l-14 40h-48z" fill="#96704E"/>`);
+}
+function fTerreno(s){
+  const d=s%3;
+  return svgFoto(CEU+
+   `<rect width="1200" height="800" fill="url(#g)"/>
+    <rect y="240" width="1200" height="560" fill="#7C8A76"/>
+    <rect y="236" width="1200" height="8" fill="#68765F"/>
+    <path d="M0 640h1200v160H0z" fill="#9AA39B"/><g stroke="#EFF1F2" stroke-width="5" stroke-dasharray="40 34"><path d="M0 720h1200"/></g>
+    <rect x="${140+d*30}" y="300" width="900" height="330" fill="#8B9884" stroke="#EFF1F2" stroke-width="4" stroke-dasharray="16 12"/>
+    <g fill="#3E4F3A"><circle cx="180" cy="330" r="44"/><circle cx="1060" cy="360" r="52"/><circle cx="1120" cy="316" r="30"/></g>
+    <g font-family="IBM Plex Mono,monospace" font-size="26" fill="#EFF1F2">
+      <text x="${560+d*30}" y="292">30,00 m</text><text x="${96+d*30}" y="480" transform="rotate(-90 ${96+d*30} 480)">15,00 m</text></g>
+    <g stroke="#EFF1F2" stroke-width="3"><path d="M${140+d*30} 276h900"/><path d="M${140+d*30} 268v16M${1040+d*30} 268v16"/></g>`);
+}
+function fPlanta(im){
+  const rot=(x,y,t,m)=>`<text x="${x}" y="${y}" font-family="IBM Plex Mono,monospace" font-size="22" letter-spacing="2" fill="#17130F">${t}</text><text x="${x}" y="${y+26}" font-family="IBM Plex Mono,monospace" font-size="18" fill="#6E7276">${m}</text>`;
+  return svgFoto(
+   `<rect width="1200" height="800" fill="#F2F3F4"/>
+    <g stroke="#17130F" stroke-width="14" fill="none"><rect x="120" y="110" width="960" height="560"/></g>
+    <g stroke="#17130F" stroke-width="10"><path d="M560 110v300M560 470v200M120 410h300M820 110v560"/></g>
+    <g stroke="#F2F3F4" stroke-width="12"><path d="M560 300v90M300 410h90M820 470v90"/></g>
+    ${rot(160,190,'SALA','5,20 × 4,10')}${rot(160,470,'COZINHA','3,40 × 3,10')}${rot(610,190,'SUÍTE','4,00 × 3,60')}${rot(610,520,'DORM.','3,20 × 3,00')}${rot(860,190,'VARANDA','7,00 × 2,40')}
+    <g stroke="#96704E" stroke-width="3"><path d="M120 720h960"/><path d="M120 706v28M1080 706v28"/>
+      ${Array.from({length:25},(_,i)=>`<path d="M${120+i*40} 714v12"/>`).join('')}</g>
+    <text x="560" y="768" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="20" fill="#6E5138">${im.areaConstruida||im.areaTerreno} m² · planta ilustrativa</text>`);
+}
+function fotosDe(im){
+  if (Array.isArray(im.fotos)) return im.fotos;
+  const s = hash(im.codigo)%97;
+  if (im.categoria==='terreno')     return [fTerreno(s), fTerreno(s+1), fPlanta(im)];
+  if (im.categoria==='rural')       return [fTerreno(s), fFachada(s), fInterior(s)];
+  if (im.categoria==='apartamento') return [fInterior(s), fTorre(s), fPlanta(im)];
+  if (im.categoria==='comercial')   return [fInterior(s), fTorre(s), fPlanta(im)];
+  return [fFachada(s), fInterior(s), fPlanta(im)];
+}
+
+/* =====================================================================
+   5. CONTATOS NO HTML
+   ===================================================================== */
+const zapLink = (msg)=>`https://wa.me/${CONTATO.whatsapp}?text=${encodeURIComponent(msg)}`;
+function preencherContatos(raiz=document){
+  qa('[data-creci]',raiz).forEach(e=>e.textContent=CONTATO.creci);
+  qa('[data-cidade]',raiz).forEach(e=>e.textContent=CONTATO.cidade);
+  qa('[data-fone-visivel]',raiz).forEach(e=>e.textContent=CONTATO.foneVisivel);
+  qa('[data-email]',raiz).forEach(e=>{e.textContent=CONTATO.email;e.href='mailto:'+CONTATO.email});
+  qa('[data-instagram]',raiz).forEach(e=>{e.textContent='@'+CONTATO.instagram;e.href='https://instagram.com/'+CONTATO.instagram});
+  qa('[data-zap]',raiz).forEach(e=>{e.href=zapLink(e.dataset.msg||'Olá, Vinicius. Vim pelo site.');e.target='_blank';e.rel='noopener'});
+  const ano=q('#ano'); if(ano) ano.textContent=new Date().getFullYear();
+}
+preencherContatos();
+
+/* =====================================================================
+   6. CARDS
+   ===================================================================== */
+const medidas = im => {
+  const m=[];
+  if(im.quartos) m.push(im.quartos+(im.quartos>1?' quartos':' quarto'));
+  if(im.suites)  m.push(im.suites+(im.suites>1?' suítes':' suíte'));
+  if(im.areaConstruida) m.push(im.areaConstruida+' m² constr.');
+  if(!im.areaConstruida && im.areaTerreno) m.push(im.areaTerreno.toLocaleString('pt-BR')+' m²');
+  if(im.vagas) m.push(im.vagas+(im.vagas>1?' vagas':' vaga'));
+  return m.slice(0,4);
+};
+const precoTexto = im => im.finalidade==='locacao'
+  ? `${brl(im.preco)} <small>/mês</small>` : brl(im.preco);
+
+function cardHTML(im,i,instantaneo){
+  const f = fotosDe(im);
+  return `<a class="card rev${instantaneo?' visivel':''}" href="#/imovel/${im.codigo}" data-rota data-codigo="${im.codigo}" style="transition-delay:${instantaneo?0:(i%6)*80}ms">
+    <div class="card-foto">
+      <span class="selo ${im.finalidade==='locacao'?'selo--tabaco':''}">${im.finalidade==='locacao'?'Locação':'Venda'}</span>
+      <span class="card-codigo mono">${im.codigo}</span>
+      <img class="primeira" src="${f[0]}" alt="${im.tipo} em ${im.bairro}: ${im.titulo}" width="1200" height="800" loading="lazy" decoding="async">
+      <img class="segunda" src="${f[1]}" alt="" width="1200" height="800" loading="lazy" decoding="async" aria-hidden="true">
+    </div>
+    <div class="card-corpo">
+      <div class="card-bairro"><span class="rotulo">${im.bairro}</span></div>
+      <h3>${im.titulo}</h3>
+      <p class="card-preco">${precoTexto(im)}</p>
+      <div class="ficha">${medidas(im).map(m=>`<span>${m}</span>`).join('')}</div>
+    </div></a>`;
+}
+
+/* destaques */
+q('#grade-destaques').innerHTML = IMOVEIS.filter(i=>i.destaque).slice(0,4).map((im,i)=>cardHTML(im,i)).join('');
+
+/* =====================================================================
+   7. FILTROS E BUSCA
+   ===================================================================== */
+const estado = {finalidade:'', categoria:'', bairro:'', tetoPreco:0, ordem:'destaque'};
+const CATEGORIAS = [['casa','Casas'],['apartamento','Apartamentos'],['terreno','Terrenos'],['comercial','Comercial'],['rural','Rural']];
+const FAIXAS = [[400000,'até R$ 400 mil'],[800000,'até R$ 800 mil'],[1500000,'até R$ 1,5 mi'],[3000000,'até R$ 3 mi']];
+
+q('#filtros').innerHTML =
+  `<button class="chip" data-f="finalidade" data-v="venda" aria-pressed="false">Comprar</button>
+   <button class="chip" data-f="finalidade" data-v="locacao" aria-pressed="false">Alugar</button>
+   <span style="width:1px;height:26px;background:rgba(23,19,15,.16)"></span>`+
+  CATEGORIAS.map(([v,r])=>`<button class="chip" data-f="categoria" data-v="${v}" aria-pressed="false">${r}</button>`).join('')+
+  `<div class="filtros-sel"><label class="rotulo" for="ordem">Ordenar</label>
+   <select id="ordem"><option value="destaque">Seleção</option><option value="menor">Menor preço</option><option value="maior">Maior preço</option><option value="area">Maior área</option></select></div>`;
+
+/* opções da busca do topo */
+q('#b-tipo').insertAdjacentHTML('beforeend', CATEGORIAS.map(([v,r])=>`<option value="${v}">${r}</option>`).join(''));
+q('#b-bairro').insertAdjacentHTML('beforeend', [...new Set(IMOVEIS.map(i=>i.bairro))].sort().map(b=>`<option value="${b}">${b}</option>`).join(''));
+q('#b-preco').insertAdjacentHTML('beforeend', FAIXAS.map(([v,r])=>`<option value="${v}">${r}</option>`).join(''));
+
+function filtrar(instantaneo){
+  let l = IMOVEIS.filter(im =>
+    (!estado.finalidade || im.finalidade===estado.finalidade) &&
+    (!estado.categoria  || im.categoria===estado.categoria) &&
+    (!estado.bairro     || im.bairro===estado.bairro) &&
+    (!estado.tetoPreco  || im.finalidade==='locacao' || im.preco<=estado.tetoPreco));
+  if(estado.ordem==='menor') l=[...l].sort((a,b)=>a.preco-b.preco);
+  if(estado.ordem==='maior') l=[...l].sort((a,b)=>b.preco-a.preco);
+  if(estado.ordem==='area')  l=[...l].sort((a,b)=>(b.areaConstruida||b.areaTerreno)-(a.areaConstruida||a.areaTerreno));
+  const grade=q('#grade-imoveis');
+  grade.innerHTML = l.map((im,i)=>cardHTML(im,i,instantaneo)).join('');
+  q('#contagem').textContent = l.length===1?'1 imóvel':`${l.length} imóveis`;
+  q('#vazio').hidden = l.length>0;
+  return l;   /* filtro aplicado aparece direto; primeira carga revela no scroll */
+}
+filtrar();
+
+q('#filtros').addEventListener('click',e=>{
+  const b=e.target.closest('.chip'); if(!b) return;
+  const {f,v}=b.dataset;
+  estado[f] = estado[f]===v ? '' : v;
+  qa(`.chip[data-f="${f}"]`).forEach(c=>c.setAttribute('aria-pressed', String(estado[f]===c.dataset.v)));
+  filtrar(true);
+});
+q('#ordem').addEventListener('change',e=>{estado.ordem=e.target.value;filtrar(true)});
+
+q('#busca-rapida').addEventListener('submit',e=>{
+  e.preventDefault();
+  estado.finalidade=q('#b-finalidade').value; estado.categoria=q('#b-tipo').value;
+  estado.bairro=q('#b-bairro').value; estado.tetoPreco=Number(q('#b-preco').value||0);
+  qa('.chip').forEach(c=>c.setAttribute('aria-pressed', String(estado[c.dataset.f]===c.dataset.v)));
+  filtrar(true);
+  q('#imoveis').scrollIntoView({behavior:reduzido?'auto':'smooth',block:'start'});
+});
+</script>
+
+<script>
+/* =====================================================================
+   8. SEÇÃO PINADA — o único momento orquestrado do site
+   ===================================================================== */
+const ETAPAS = ['01 · Fachada e garagem','02 · Living e varanda','03 · Planta com as medidas','04 · Quintal e piscina'];
+(function montarPinada(){
+  const im = IMOVEIS.find(i=>i.codigo==='VL-1042') || IMOVEIS[0];
+  const s = hash(im.codigo)%97;
+  const fs = [fFachada(s), fInterior(s), fPlanta(im), fTerreno(s)];
+  q('#pinada-faixa').innerHTML = fs.map((src,i)=>
+    `<figure class="quadro"><img src="${src}" alt="${ETAPAS[i].split('· ')[1]} — ${im.titulo}" width="1200" height="800" loading="lazy" decoding="async">
+     <figcaption><b>${ETAPAS[i].split('· ')[1]}</b><span>${['fachada norte','sala 5,20 × 4,10','320 m² construídos','piscina 8 × 4'][i]}</span></figcaption></figure>`).join('');
+})();
+
+/* =====================================================================
+   9. ROTEADOR + TRANSIÇÃO DE PÁGINA (shared element)
+   ===================================================================== */
+let nomeados = [];
+const limparNomes = ()=>{nomeados.forEach(e=>e.style.viewTransitionName='');nomeados=[]};
+const nomear = e => {if(e){e.style.viewTransitionName='foto-capa';nomeados.push(e)}};
+let scrollHome = 0;
+
+function rota(restaurar){
+  const m = location.hash.match(/^#\/imovel\/(.+)$/);
+  const im = m && IMOVEIS.find(i=>i.codigo===decodeURIComponent(m[1]));
+  if(im){ abrirDetalhe(im); window.scrollTo(0,0); }
+  else  { document.body.dataset.vista='home'; documentoMeta(); if(restaurar) window.scrollTo(0,scrollHome); }
+}
+function navegar(url, elFoto, codigoDestino){
+  if(location.hash===url) return;
+  if(document.body.dataset.vista!=='detalhe') scrollHome = window.scrollY;
+  const aplicar = ()=>{
+    history.pushState({},'',url);
+    rota(url==='#/');
+    if(codigoDestino) nomear(q(`[data-codigo="${codigoDestino}"] img.primeira`));
+    else nomear(q('[data-slot="foto-capa"]'));
+  };
+  if(!reduzido && document.startViewTransition && elFoto){
+    nomear(elFoto);
+    document.startViewTransition(aplicar).finished.finally(limparNomes);
+  }else{
+    document.body.classList.add('trocando');
+    setTimeout(()=>{aplicar();document.body.classList.remove('trocando');limparNomes()}, reduzido?0:180);
+  }
+}
+document.addEventListener('click',e=>{
+  const a = e.target.closest('a[data-rota]'); if(!a) return;
+  e.preventDefault();
+  const url = a.getAttribute('href');
+  const foto = a.querySelector('img.primeira') || q('[data-slot="foto-capa"]');
+  navegar(url, foto, url==='#/' ? a.dataset.codigo : null);
+});
+addEventListener('popstate',()=>rota(true));
+addEventListener('hashchange',()=>{                 /* âncoras internas (#imoveis, #faq…) */
+  if(location.hash.startsWith('#/')){ rota(true); return; }
+  if(document.body.dataset.vista==='detalhe'){
+    document.body.dataset.vista='home'; documentoMeta();
+    const alvo=q(location.hash); if(alvo) alvo.scrollIntoView({behavior:reduzido?'auto':'smooth'});
+  }
+});
+function documentoMeta(titulo, desc){
+  document.title = titulo || `${CONTATO.nome} · Corretor de imóveis em ${CONTATO.cidade}`;
+  q('meta[name="description"]').setAttribute('content', desc ||
+    `Imóveis à venda e para locação em ${CONTATO.cidade}, visitados e medidos pessoalmente. Fale no WhatsApp e agende a visita.`);
+}
+
+/* =====================================================================
+   10. PÁGINA DE DETALHE
+   ===================================================================== */
+let imovelAtual=null, fotosAtuais=[];
+const slot=(n,v)=>qa(`[data-slot="${n}"]`,q('#vista-detalhe')).forEach(e=>{e.innerHTML=v});
+
+function abrirDetalhe(im){
+  imovelAtual = im; fotosAtuais = fotosDe(im);
+  document.body.dataset.vista='detalhe';
+  slot('bairro',im.bairro); slot('codigo',im.codigo);
+  slot('tipo-finalidade',`${im.tipo} · ${im.finalidade==='locacao'?'Locação':'Venda'}`);
+  slot('titulo',im.titulo);
+  slot('preco',`${brl(im.preco)}<small>${im.finalidade==='locacao'?'por mês':'à vista ou financiado'}${im.condominio?` · cond. ${brl(im.condominio)}`:''}${im.iptu?` · IPTU ${brl(im.iptu)}`:''}</small>`);
+  const capa=q('[data-slot="foto-capa"]');
+  capa.src=fotosAtuais[0]; capa.alt=`${im.tipo} em ${im.bairro}: ${im.titulo}`;
+  q('[data-slot="miniaturas"]').innerHTML = fotosAtuais.slice(1,3).map((f,i)=>
+    `<button class="mini ${i===1&&fotosAtuais.length>3?'mini--mais':''}" data-foto="${i+1}" data-mais="+${fotosAtuais.length-3} fotos" aria-label="Abrir foto ${i+2} de ${fotosAtuais.length}">
+       <img src="${f}" alt="" width="1200" height="800" loading="lazy" decoding="async"></button>`).join('');
+  const cs=[];
+  if(im.areaConstruida) cs.push([im.areaConstruida+' m²','Área construída']);
+  if(im.areaTerreno)    cs.push([im.areaTerreno.toLocaleString('pt-BR')+' m²','Terreno']);
+  if(im.quartos)        cs.push([im.quartos,'Dormitórios']);
+  if(im.suites)         cs.push([im.suites,'Suítes']);
+  if(im.banheiros)      cs.push([im.banheiros,'Banheiros']);
+  if(im.vagas)          cs.push([im.vagas,'Vagas']);
+  slot('caracteristicas', cs.slice(0,6).map(([b,s])=>`<div class="caract"><b>${b}</b><span>${s}</span></div>`).join(''));
+  slot('descricao', im.descricao.map(p=>`<p>${p}</p>`).join('')+
+    `<ul style="columns:2;column-gap:32px;list-style:none;padding:0;margin:18px 0 0">${im.itens.map(i=>`<li style="margin-bottom:8px;padding-left:16px;position:relative"><span style="position:absolute;left:0;color:var(--tabaco-texto)">·</span>${i}</li>`).join('')}</ul>`);
+  slot('endereco', im.endereco);
+  q('[data-slot="link-mapa"]').href='https://www.google.com/maps/search/'+encodeURIComponent(im.endereco);
+  const zap=q('[data-slot="zap-imovel"]');
+  zap.href=zapLink(`Olá, Vinicius. Tenho interesse no imóvel ${im.codigo} — ${im.titulo}, ${im.bairro}, ${im.finalidade==='locacao'?brl(im.preco)+'/mês':brl(im.preco)}. Podemos conversar?`);
+  zap.target='_blank'; zap.rel='noopener';
+  zap.innerHTML=`Perguntar sobre o ${im.codigo}`;
+  const parecidos = IMOVEIS.filter(o=>o.codigo!==im.codigo && o.finalidade===im.finalidade)
+    .sort((a,b)=>Math.abs(a.preco-im.preco)-Math.abs(b.preco-im.preco)).slice(0,3);
+  slot('parecidos', parecidos.map((o,i)=>cardHTML(o,i,true)).join(''));
+  q('#painel-sim').hidden = im.finalidade==='locacao';
+  simular();
+  documentoMeta(`${im.tipo} em ${im.bairro} · ${brl(im.preco)}${im.finalidade==='locacao'?'/mês':''} · ${CONTATO.nome}`,
+    `${im.titulo}. ${im.descricao[0].slice(0,110)}…`);
+}
+
+/* simulador de financiamento (Tabela Price) */
+const fmtPct=n=>n.toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})+'%';
+function simular(){
+  if(!imovelAtual || imovelAtual.finalidade==='locacao') return;
+  const pctEntrada=+q('#sim-entrada').value, anos=+q('#sim-prazo').value, taxa=+q('#sim-taxa').value;
+  const entrada=imovelAtual.preco*pctEntrada/100, financiado=imovelAtual.preco-entrada;
+  const i=Math.pow(1+taxa/100,1/12)-1, n=anos*12;
+  const parcela=financiado*i/(1-Math.pow(1+i,-n));
+  q('#sim-entrada-val').textContent=`${pctEntrada}% · ${brl(entrada)}`;
+  q('#sim-prazo-val').textContent=`${anos} anos`;
+  q('#sim-taxa-val').textContent=fmtPct(taxa);
+  q('#sim-financiado').textContent=brl(financiado);
+  q('#sim-parcela').textContent=brl(parcela);
+}
+['#sim-entrada','#sim-prazo','#sim-taxa'].forEach(s=>q(s).addEventListener('input',simular));
+
+/* =====================================================================
+   11. LIGHTBOX (abre a partir da miniatura, arrasta no celular, Esc fecha)
+   ===================================================================== */
+const lb=q('#lightbox'), lbFoto=q('#lb-foto'), lbConta=q('#lb-conta');
+let lbIdx=0, lbOrigem=null;
+function abrirLB(i,origem){
+  lbIdx=i; lbOrigem=origem||null;
+  lb.dataset.aberto='1'; document.body.style.overflow='hidden';
+  mostrarLB(false);
+  const r=origem&&origem.getBoundingClientRect();
+  const bicho=()=>{
+    if(!r||reduzido) return;
+    const a=lbFoto.getBoundingClientRect(); if(!a.width) return;
+    lbFoto.animate([
+      {transform:`translate(${(r.left+r.width/2)-(a.left+a.width/2)}px,${(r.top+r.height/2)-(a.top+a.height/2)}px) scale(${r.width/a.width})`,opacity:.4},
+      {transform:'none',opacity:1}
+    ],{duration:420,easing:'cubic-bezier(0.22,1,0.36,1)'});
+  };
+  lbFoto.decode ? lbFoto.decode().then(bicho).catch(bicho) : requestAnimationFrame(bicho);
+  q('#lb-fechar').focus();
+}
+function mostrarLB(anima=true){
+  lbFoto.src=fotosAtuais[lbIdx];
+  lbFoto.alt=`Foto ${lbIdx+1} de ${fotosAtuais.length} — ${imovelAtual?imovelAtual.titulo:''}`;
+  lbConta.textContent=`${lbIdx+1} / ${fotosAtuais.length}`;
+  if(anima&&!reduzido) lbFoto.animate([{opacity:.3},{opacity:1}],{duration:220,easing:'cubic-bezier(0.22,1,0.36,1)'});
+}
+const passarLB=d=>{lbIdx=(lbIdx+d+fotosAtuais.length)%fotosAtuais.length;mostrarLB()};
+function fecharLB(){
+  lb.dataset.aberto='0'; document.body.style.overflow='';
+  if(lbOrigem&&lbOrigem.focus) lbOrigem.focus();
+}
+q('#lb-fechar').addEventListener('click',fecharLB);
+q('#lb-ant').addEventListener('click',()=>passarLB(-1));
+q('#lb-prox').addEventListener('click',()=>passarLB(1));
+lb.addEventListener('click',e=>{if(e.target===lb||e.target.classList.contains('lb-palco'))fecharLB()});
+addEventListener('keydown',e=>{
+  if(lb.dataset.aberto!=='1') return;
+  if(e.key==='Escape') fecharLB();
+  if(e.key==='ArrowRight') passarLB(1);
+  if(e.key==='ArrowLeft') passarLB(-1);
+  if(e.key==='Tab'){                                  /* foco preso no diálogo */
+    const f=qa('button',lb); const [p,u]=[f[0],f[f.length-1]];
+    if(e.shiftKey&&document.activeElement===p){e.preventDefault();u.focus()}
+    else if(!e.shiftKey&&document.activeElement===u){e.preventDefault();p.focus()}
+  }
+});
+q('#vista-detalhe').addEventListener('click',e=>{
+  const mini=e.target.closest('.mini');
+  if(mini) return abrirLB(+mini.dataset.foto, mini);
+  if(e.target.closest('.galeria-principal')) abrirLB(0, q('.galeria-principal'));
+});
+(function arraste(){                                  /* arrastar no celular */
+  let x0=null;
+  const palco=q('.lb-palco');
+  palco.addEventListener('pointerdown',e=>{x0=e.clientX;palco.setPointerCapture(e.pointerId)});
+  palco.addEventListener('pointermove',e=>{
+    if(x0===null)return;
+    lbFoto.style.transform=`translateX(${(e.clientX-x0)*.6}px)`;
+  });
+  palco.addEventListener('pointerup',e=>{
+    if(x0===null)return;
+    const d=e.clientX-x0; x0=null;
+    lbFoto.style.transform='';
+    if(Math.abs(d)>60) passarLB(d<0?1:-1);
+  });
+  palco.addEventListener('pointercancel',()=>{x0=null;lbFoto.style.transform=''});
+})();
+const principal=q('.galeria-principal');
+principal.setAttribute('role','button'); principal.tabIndex=0;
+principal.setAttribute('aria-label','Abrir galeria de fotos'); principal.style.cursor='zoom-in';
+principal.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();abrirLB(0,principal)}});
+</script>
+
+<script>
+/* =====================================================================
+   12. REVELAÇÕES, CONTADORES, PARALLAX E SEÇÃO PINADA
+   ===================================================================== */
+if(!reduzido){
+  const io=new IntersectionObserver((es,o)=>es.forEach(e=>{
+    if(e.isIntersecting){e.target.classList.add('visivel');o.unobserve(e.target)}
+  }),{threshold:.12,rootMargin:'0px 0px -6%'});
+  qa('.rev').forEach(e=>io.observe(e));   /* o que é criado depois já nasce visível */
+}else{
+  qa('.rev').forEach(e=>e.classList.add('visivel'));
+}
+
+/* contagem: dispara uma vez ao entrar na viewport */
+const ioConta=new IntersectionObserver((es,o)=>es.forEach(e=>{
+  if(!e.isIntersecting) return;
+  o.unobserve(e.target);
+  const alvo=+e.target.dataset.conta;
+  if(reduzido){e.target.textContent=alvo;return}
+  const t0=performance.now(), dur=1100;
+  (function passo(t){
+    const p=Math.min(1,(t-t0)/dur), s=1-Math.pow(1-p,3);
+    e.target.textContent=Math.round(alvo*s);
+    if(p<1) requestAnimationFrame(passo);
+  })(performance.now());
+}),{threshold:.6});
+qa('[data-conta]').forEach(e=>ioConta.observe(e));
+
+/* parallax do hero (máx. 8% da altura) + seção pinada, num só rAF */
+const heroFoto=q('#foto-hero'), moldura=q('.hero-moldura');
+const trilho=q('.pinada-trilho'), faixa=q('#pinada-faixa'),
+      cursor=q('#pinada-cursor'), etapa=q('#pinada-etapa'), regua=q('.pinada-regua');
+let ticking=false;
+function aoRolar(){
+  if(ticking) return; ticking=true;
+  requestAnimationFrame(()=>{
+    ticking=false;
+    if(document.body.dataset.vista==='detalhe') return;
+    const y=window.scrollY;
+    if(heroFoto && !reduzido && desktop() && y<moldura.offsetHeight){
+      heroFoto.style.transform=`translate3d(0,${Math.min(y*.16, moldura.offsetHeight*.08)}px,0)`;
+    }
+    if(trilho && !reduzido && desktop()){
+      const r=trilho.getBoundingClientRect(), total=trilho.offsetHeight-innerHeight;
+      const p=Math.min(1,Math.max(0,-r.top/total));
+      const dx=Math.max(0, faixa.scrollWidth-innerWidth+40);
+      faixa.style.transform=`translate3d(${-p*dx}px,0,0)`;
+      cursor.style.transform=`translateX(${p*(regua.clientWidth-2)}px)`;
+      const i=Math.min(ETAPAS.length-1,Math.floor(p*ETAPAS.length));
+      if(etapa.textContent!==ETAPAS[i]) etapa.textContent=ETAPAS[i];
+    }
+  });
+}
+addEventListener('scroll',aoRolar,{passive:true});
+addEventListener('resize',aoRolar);
+aoRolar();
+
+/* =====================================================================
+   13. ENTRADA DA PÁGINA — no máximo 1,2s, só na primeira visita da sessão
+        (o texto já está legível sem esperar nada terminar)
+   ===================================================================== */
+(function entrada(){
+  const cortina=q('.hero-cortina');
+  if(reduzido){ if(cortina) cortina.style.display='none'; return; }
+  const primeira=!sessionStorage.getItem('vl-visitou');
+  sessionStorage.setItem('vl-visitou','1');
+  const saida='cubic-bezier(0.22,1,0.36,1)', k=primeira?1:0.5;
+  cortina.animate([{transform:'translateY(0)'},{transform:'translateY(-101%)'}],
+    {duration:900*k,easing:saida,fill:'forwards'});
+  if(primeira) qa('[data-hero-linha]').forEach((el,i)=>
+    el.animate([{transform:'translateY(105%)'},{transform:'none'}],
+      {duration:700,delay:i*70,easing:saida,fill:'backwards'}));
+  qa('[data-hero-item]').forEach((el,i)=>
+    el.animate([{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'none'}],
+      {duration:400*k,delay:(primeira?300:60)+i*80*k,easing:saida,fill:'backwards'}));
+  q('.cabecalho').animate([{opacity:0},{opacity:1}],
+    {duration:300,delay:primeira?500:0,easing:saida,fill:'backwards'});
+  q('#zap-flutuante').animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],
+    {duration:280,delay:primeira?700:120,easing:saida,fill:'backwards'});
+})();
+
+/* pulso discreto do WhatsApp: uma vez a cada 20s, e só isso */
+if(!reduzido) setInterval(()=>{
+  const z=q('#zap-flutuante');
+  z.classList.add('pulsa'); setTimeout(()=>z.classList.remove('pulsa'),900);
+},20000);
+
+/* =====================================================================
+   14. FORMULÁRIOS
+   ===================================================================== */
+qa('select').forEach(s=>s.addEventListener('change',()=>s.classList.toggle('tem-valor',!!s.value)));
+
+const soDigitos=v=>(v||'').replace(/\D/g,'');
+function erroCampo(el,ok){ const c=el.closest('.campo'); if(c) c.dataset.erro=ok?'0':'1'; return ok }
+function erroConsent(label,ok){
+  let m=label.querySelector('.erro');
+  if(!m){ m=document.createElement('span'); m.className='erro'; m.style.cssText='flex-basis:100%';
+          m.textContent='Marque a autorização para eu poder responder'; label.appendChild(m) }
+  label.dataset.erro=ok?'0':'1';
+  m.style.opacity=ok?'0':'1'; m.style.transform=ok?'translateY(-4px)':'none';
+  return ok;
+}
+function sucesso(caixa,texto){
+  caixa.innerHTML=`<p class="sucesso"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5l4.5 4.5L17 5" stroke="currentColor" stroke-width="2" fill="none"/></svg><span><b>Enviado.</b> ${texto}</span></p>`;
+}
+
+q('#form-captacao').addEventListener('submit',e=>{
+  e.preventDefault();
+  const nome=q('#c-nome'), fone=q('#c-fone'), tipo=q('#c-tipo'), bairro=q('#c-bairro'), msg=q('#c-msg'), lgpd=q('#c-lgpd');
+  const ok=[erroCampo(nome,nome.value.trim().length>1),
+            erroCampo(fone,soDigitos(fone.value).length>=10),
+            erroCampo(tipo,!!tipo.value),
+            erroCampo(bairro,bairro.value.trim().length>1),
+            erroConsent(lgpd.closest('.consentimento'),lgpd.checked)].every(Boolean);
+  if(!ok){ q('.campo[data-erro="1"] input, .campo[data-erro="1"] select')?.focus(); return }
+  window.open(zapLink(`Olá, Vinicius. Quero anunciar meu imóvel.
+Nome: ${nome.value.trim()}
+WhatsApp: ${fone.value.trim()}
+Tipo: ${tipo.value}
+Bairro: ${bairro.value.trim()}
+${msg.value.trim()?'Detalhes: '+msg.value.trim():''}`),'_blank','noopener');
+  sucesso(q('#c-acao'),'Abri o WhatsApp com sua mensagem pronta. Se não abriu, me chame direto — respondo em até 24 horas.');
+});
+
+q('#form-visita').addEventListener('submit',e=>{
+  e.preventDefault();
+  const nome=q('#v-nome'), fone=q('#v-fone'), data=q('#v-data'), hora=q('#v-hora'), lgpd=q('#v-lgpd');
+  const ok=[erroCampo(nome,nome.value.trim().length>1),
+            erroCampo(fone,soDigitos(fone.value).length>=10),
+            erroCampo(data,!!data.value),
+            erroCampo(hora,!!hora.value),
+            erroConsent(lgpd.closest('.consentimento'),lgpd.checked)].every(Boolean);
+  if(!ok) return;
+  const d=data.value?new Date(data.value+'T12:00').toLocaleDateString('pt-BR'):'';
+  window.open(zapLink(`Olá, Vinicius. Quero agendar uma visita ao imóvel ${imovelAtual.codigo} — ${imovelAtual.titulo}, ${imovelAtual.bairro}.
+Nome: ${nome.value.trim()}
+WhatsApp: ${fone.value.trim()}
+Dia: ${d} · ${hora.value}`),'_blank','noopener');
+  sucesso(q('#v-acao'),`Pedido de visita do ${imovelAtual.codigo} enviado. Confirmo o horário pelo WhatsApp.`);
+});
+
+/* =====================================================================
+   15. SEO LOCAL (JSON-LD) + rota inicial
+   ===================================================================== */
+(function ld(){
+  const dados={
+    '@context':'https://schema.org','@type':'RealEstateAgent',
+    name:CONTATO.nome, description:`Corretor de imóveis em ${CONTATO.cidade}. Venda, locação e avaliação.`,
+    telephone:'+'+CONTATO.whatsapp, email:CONTATO.email, url:location.origin+location.pathname,
+    areaServed:CONTATO.cidade,
+    address:{'@type':'PostalAddress',addressLocality:CONTATO.cidadeCurta,addressRegion:CONTATO.estado,addressCountry:'BR'},
+    makesOffer:IMOVEIS.map(im=>({
+      '@type':'Offer', name:`${im.tipo} em ${im.bairro} — ${im.titulo}`,
+      price:im.preco, priceCurrency:'BRL', availability:'https://schema.org/InStock',
+      businessFunction: im.finalidade==='locacao'?'https://schema.org/LeaseOut':'https://schema.org/Sell',
+      itemOffered:{'@type':'Accommodation', name:im.titulo, identifier:im.codigo,
+        numberOfRooms:im.quartos||undefined,
+        floorSize:{'@type':'QuantitativeValue',value:im.areaConstruida||im.areaTerreno,unitCode:'MTK'},
+        address:{'@type':'PostalAddress',streetAddress:im.endereco,addressLocality:CONTATO.cidadeCurta,addressRegion:CONTATO.estado,addressCountry:'BR'}}
+    }))
+  };
+  const s=document.createElement('script'); s.type='application/ld+json';
+  s.textContent=JSON.stringify(dados); document.head.appendChild(s);
+})();
+
+rota(false);
+</script>
+</body>
+</html>

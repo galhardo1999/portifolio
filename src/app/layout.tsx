@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Inter } from "next/font/google";
 import "./globals.css";
-import { ThemeProvider } from "@/components/theme-provider";
-import { LanguageProvider } from "@/contexts/LanguageContext";
+import { ProvedorTema } from "@/components/provedor-tema";
+import { ProvedorIdioma } from "@/contexts/ContextoIdioma";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -36,16 +36,16 @@ export default function RootLayout({
       className={`${inter.variable} ${geistSans.variable} ${geistMono.variable} antialiased`}
     >
       <body suppressHydrationWarning className="min-h-screen bg-background text-foreground flex flex-col font-sans">
-        <LanguageProvider>
-          <ThemeProvider
+        <ProvedorIdioma>
+          <ProvedorTema
             attribute="data-theme"
             defaultTheme="dark"
             enableSystem
             disableTransitionOnChange
           >
             {children}
-          </ThemeProvider>
-        </LanguageProvider>
+          </ProvedorTema>
+        </ProvedorIdioma>
       </body>
     </html>
   );
